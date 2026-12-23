@@ -1,0 +1,60 @@
+@font-face{font-family:M;src:url(Manrope-Regular.woff);font-weight:400}
+@font-face{font-family:M;src:url(ManropeVelum-Book.woff);font-weight:450}
+@font-face{font-family:M;src:url(ManropeVelum-Medium.woff);font-weight:500}
+@font-face{font-family:M;src:url(Manrope-Bold.woff);font-weight:700}
+*{box-sizing:border-box}body{margin:0;color:#1c1c1c;font:16px/1.5 M,sans-serif;background:#f7f7f7}button,input{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}button{font-weight:500}nav button:hover,.cart:hover,.perks button:hover,.row:hover{color:#606060}:focus-visible{outline:2px solid #1c1c1c;outline-offset:3px}svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero{background:linear-gradient(90deg,#faf6f0 1%,#faf6f0f5 29%,#faf6f000 63%),url(VELUM-Portrait-B-v02.png) right 36% / max(80%,1000px) auto no-repeat,#faf6f0;position:relative;min-height:clamp(650px,50vw,800px);padding-top:16px}
+header{margin:auto;width:calc(100% - 48px);max-width:1392px}.bar,nav,form,.actions,.sample,.perks button{display:flex;align-items:center}.bar{background:white;border-radius:18px;padding:8px 28px;gap:clamp(16px,2vw,34px);height:66px;justify-content:space-between}nav{gap:clamp(18px,2.4vw,36px)}nav button:first-child{font-weight:500}form{background:#fafafa;border:1px solid #bebebe;border-radius:12px;padding:0 14px;gap:10px;height:46px;flex:1;min-width:0}form:focus-within{border-color:#767676;outline:2px solid #1c1c1c;outline-offset:3px}form input{font-weight:400;cursor:text;width:100%;min-width:0;outline:none}form svg{width:21px}input::placeholder{color:#606060;opacity:1}.brand{display:flex;flex:none}.brand img{display:block}.bar button{line-height:20px}.menu,.cart svg{display:none}
+.copy{max-width:1280px;width:calc(100% - 160px);margin:clamp(98px,8vw,140px) auto 0}h1{font:450 clamp(44px,4vw,57px)/1.05263 M;letter-spacing:-.02em;margin:0}.copy p{font-size:clamp(20px,1.8vw,26px);line-height:1.34;margin:40px 0 50px}.actions{gap:14px}.pill{display:inline-grid;place-items:center;min-height:60px;border-radius:999px;background:#2f2f2f;color:white;padding:12px 30px;line-height:20px}.pill:hover{background:#1c1c1c;color:white}.pill:active{background:#111}.outline{background:#fff;color:#1c1c1c;border:1px solid #676767}
+.outline:hover{background:#f7f7f7;border-color:#1c1c1c;color:#1c1c1c}
+.outline:active{background:#eee;border-color:#1c1c1c;color:#1c1c1c}.contact{min-height:48px;padding:8px 25px}
+
+.sample{position:absolute;right:max(3%,(100% - 1352px)/2);bottom:46px;width:390px;height:144px;border-radius:24px;padding:16px;background:white;border:1px solid #dedede}
+.product{display:flex;align-items:flex-start;text-align:left;gap:18px;font:400 16px/24px M;color:#606060}
+.product img{width:108px;height:108px;border-radius:12px;object-fit:cover}
+.product strong,.product b{display:block;color:#1c1c1c;font:500 22px/28px M}
+.product b{margin-top:12px;font:500 18px/24px M}
+.plus{position:absolute;bottom:18px;right:14px;width:52px;height:52px;background:#2f2f2f;color:white;border-radius:50%;font:400 0/1 M}
+.plus:before,.plus:after{content:'';position:absolute;inset:50% auto auto 50%;background:white;width:22px;height:2px;transform:translate(-50%,-50%)}
+.plus:after{transform:translate(-50%,-50%) rotate(90deg)}
+.plus:hover{background:#1c1c1c}.plus:active{background:#111}
+.slides{display:flex;position:absolute;left:140px;bottom:6px}
+.slides button{padding:10px 3px}.slides button:before{content:'';display:block;width:18px;height:4px;background:#bbb;border-radius:4px}
+.slides button[aria-pressed=true]:before,.slides button:hover:before{background:#2f2f2f}
+@media(min-width:1191px){
+ .bar{gap:20px;padding:8px 44px 8px 28px}
+ nav{flex:1;justify-content:space-evenly;max-width:530px}
+ form{flex:0 1 388px}
+ .contact{min-width:136px}
+ .actions .pill:first-child{min-width:210px}
+ .actions .outline{min-width:332px}
+}
+.perks{display:grid;grid-template-columns:1.1fr .94fr 1fr 1.17fr;gap:24px;padding:42px max(80px,(100% - 1280px)/2);background:white}.perks button{text-align:left;gap:14px;align-items:flex-start;font-size:clamp(16px,1.36vw,21px);line-height:1.32}.perks svg{width:34px;height:34px;margin-top:8px}.perks small{display:block;font:400 16px/24px M;margin-top:6px;color:#2f2f2f}
+dialog{margin:0 0 0 auto;border:0;width:min(480px,100%);height:100dvh;max-height:none;max-width:none;padding:32px;color:inherit}dialog::backdrop{background:#16211c55}body:has(dialog[open]){overflow:hidden}.close{float:right;font-size:30px;width:44px}h2{font:450 30px/1.12 M;margin:8px 0 32px}.row{display:block;text-align:left;padding:14px 0;width:100%;border-bottom:1px solid #dedede}.row small{display:block;color:#606060}dialog input{width:100%;padding:12px;border:1px solid #999;border-radius:12px;cursor:text}dialog .pill{min-height:48px;margin-top:18px}
+@media(max-width:1190px){.bar{padding:8px 16px;gap:12px;font-size:14px}.bar img{width:106px}.contact{padding:8px 14px}.copy{width:calc(100% - 64px)}.hero{background-position:center,65% center;background-size:cover,cover}.perks{grid-template-columns:1fr 1fr;gap:20px;padding-inline:32px}.actions .pill{padding-inline:18px}}
+@media(max-width:939px){nav,.contact,.cart span{display:none}.menu,.cart svg{display:block}.menu,.cart{padding:8px}.bar{gap:8px}header{width:calc(100% - 24px)}.hero{background-position:center,54% center}.sample{bottom:22px}.copy{margin-top:84px}.actions{align-items:flex-start;flex-direction:column}.actions .pill{min-height:52px}}
+@media(max-width:739px){.hero{padding-top:12px;min-height:0;background:#fff;isolation:isolate}.hero:before{content:'';position:absolute;inset:0 0 auto;height:calc(clamp(264px,74.13vw,425px) + 32px);z-index:-1;background:url(VELUM-Portrait-B-v02.png) 78% 12%/cover}
+.bar{height:52px;padding:0 14px 0 12px;border-radius:15px;font-size:16px}.brand{margin-right:auto}.bar form{position:absolute;top:76px;left:12px;right:12px;height:44px;background:#fffffff5}.copy{margin:calc(clamp(264px,74.13vw,425px) - 64px) auto 0;width:100%;background:white;border-radius:28px 28px 0 0;padding:28px 20px 86px}.sample,h1 br,.perks small{display:none}h1{font-size:40px;line-height:42px;max-width:480px}.copy p{font-size:18px;line-height:24px;margin:24px 0 42px}.actions{gap:12px}.actions .pill{width:100%;padding:14px 10px}.perks{gap:0;padding:0 20px 20px}.perks button{border-top:1px solid #dedede;flex-direction:column;align-items:center;text-align:center;padding:18px 4px;gap:8px;font:500 15px/18px M}.perks{position:relative}.perks:after{content:"";position:absolute;inset:18px auto 16px 50%;width:1px;background:#dedede}.perks .line{display:block}.perks button:nth-child(n+3){padding-bottom:0}.perks button>span{max-width:132px}.perks svg{margin:0;width:28px;height:28px}.hero:before{background-size:100% auto;background-position:center 100%;background-color:#d6d9cd}dialog{padding:20px}}
+@media(max-width:360px){.copy,.perks{padding-inline:12px}.actions .pill{padding-inline:6px}.copy p{font-size:17px}}
+@media(min-width:740px) and (max-width:1190px){
+.hero{background-position:center,left 16vw center;background-size:cover,auto 100%;background-image:linear-gradient(90deg,#faf6f0 18%,#faf6f0ec 34%,transparent 68%),url(VELUM-Portrait-B-v02.png)}
+.copy h1{max-width:48vw}.copy h1 br{display:none}.actions{flex-direction:column;align-items:flex-start}.actions .pill{min-height:52px}.copy p{margin:24px 0 30px}.sample{bottom:20px;width:350px}
+}
+@media(max-width:739px){.hero:before{background-repeat:no-repeat;background-position:center 100%;background-size:100% calc(100% - 93px)}h1{max-width:335px}}
+@media(max-width:739px){.hero{background:linear-gradient(#d6d9cd 124px,#fff 124px)}.hero:before{top:94px;height:calc(clamp(264px,74.13vw,425px) - 62px);background-size:cover;background-position:65% 24%}}
+@media(min-width:740px) and (max-width:1190px){.hero{background-size:cover,max(85vw,975px) auto;background-position:center,left min(16vw, 80vw - 620px) top 20%}}
+
+@media(max-width:1190px) and (min-width:740px){
+ .sample .product{gap:12px}.sample .product img{width:94px}.slides{left:120px}.plus{width:46px;height:46px}
+ .bar .contact{font-size:16px}.bar .brand img{width:128px}
+}
+@media(max-width:739px){
+ .bar form{background:#fafafa}.copy p{color:#2f2f2f}.actions{gap:14px}
+ .sample{display:none}.perks button:nth-child(-n+2){padding-bottom:24px}
+ .hero:before{mask-image:linear-gradient(transparent,#000 25px)}
+}
+@media(min-width:1191px) and (max-width:1360px){.perks,.copy{--edge:clamp(32px,calc(25vw - 266px),74px)}.copy{width:calc(100% - 2 * var(--edge))}.perks{padding-inline:var(--edge)}}
+
+@media(min-width:940px) and (max-width:999px){
+ .bar{gap:9px;padding-inline:12px}nav{gap:12px}form{padding-inline:9px;gap:6px}
+}

@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VELUM — Пептиды, проверенные в лаборатории</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="sections.css">
+<body><main><section class="hero">
+<header><div class="bar"><a class="brand" href="./" aria-label="VELUM — главная"><img src="velum.svg" width="128" alt="VELUM"></a>
+<nav><button data-go="catalog">Каталог</button><button data-go="quiz">Подбор</button><button data-go="calc">Калькулятор</button><button data-go="docs">Документы</button></nav>
+<form id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input aria-label="Поиск по каталогу" placeholder="Поиск по каталогу" type="search" autocomplete="off"></form>
+<button class="pill contact" data-go="contact">Связаться</button><button aria-label="Корзина" class="cart" data-go="cart"><span>Корзина</span><svg viewBox="0 0 24 24"><path d="M1 3h3l3 13h13l2-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<div class="copy"><h1>Пептиды, проверенные<br> в&nbsp;лаборатории</h1><p>Современная наука о&nbsp;стройности,<br> красоте и молодости</p><div class="actions"><button class="pill" data-go="catalog">Открыть каталог</button><button class="pill outline" data-go="quiz">Получить персональную подборку</button></div></div>
+<aside class="sample" aria-label="Примеры товаров">
+<button class="product"><img src="03_BC10.jpg" alt=""><span aria-live="polite"><strong></strong><span class="pack"></span><b>Цена уточняется</b></span></button>
+<div class="slides" aria-label="Выбор товара"></div>
+<button class="plus" aria-label="Посмотреть вариант товара">+</button></aside></section>
+<section class="perks" aria-label="Преимущества">
+<button data-go="quality"><svg viewBox="0 0 36 36"><path d="M10 4h16M13 4v9L3 30q-1 2 2 2h26q3 0 2-2L23 13V4M9 20h18"/></svg><span>Проверка <span class="line">каждой партии</span><small>Образцы проходят<br> лабораторный анализ</small></span></button>
+<button data-go="bonus"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="M12 25l12-14"/><circle cx="13" cy="13" r="2"/><circle cx="23" cy="23" r="2"/></svg><span>Кешбэк <span class="line">до 30%</span><small>За первый заказ — сразу<br> 30% баллами</small></span></button>
+<button data-go="delivery"><svg viewBox="0 0 36 36"><path d="M6 26H1V8h21v18H12M22 13h7l6 8v5h-4M22 26h3"/><circle cx="9" cy="27" r="3"/><circle cx="28" cy="27" r="3"/></svg><span>Бесплатная доставка<small>По России в ПВЗ СДЭК<br> от 5 000 ₽</small></span></button>
+<button data-go="contact"><svg viewBox="0 0 36 36"><path d="M9 6h18a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H17l-8 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM10 14h16M10 20h11"/></svg><span>Бесплатная консультация<small>Поможем разобраться в пептидах<br> и сделать уверенный выбор</small></span></button>
+</section><section id="collections" class="block">
+<div class="section-top"><h2>Подборки VELUM</h2><button class="all" data-go="catalog">Весь каталог</button></div>
+<div class="tabs"><button aria-pressed="true">Популярное</button><button aria-pressed="false">Со скидкой</button>
+<div class="controls"><button aria-label="Предыдущие товары"></button><button aria-label="Следующие товары"></button></div></div>
+<div id="rail" aria-label="Подборки товаров"></div><div class="pager"><div id="dots"></div><button class="swipe">Смахните</button></div></section>
+<section id="topics" class="block"><div class="section-top"><h2>Выберите направление</h2><button class="all" data-go="catalog">Весь каталог</button></div><div class="topic-grid"></div></section>
+<section id="personal" class="block"><div class="eyebrow">Персональный подбор</div>
+<h2>Получите персональную<br>подборку и&nbsp;скидку до&nbsp;30%</h2>
+<div class="illustration" role="img" aria-label="Подборка с ценами и персональным промокодом">
+ <div class="quote-sheet">
+  <div class="quote-title"><img src="velum.svg" alt="">Подборка</div>
+  <div class="quote-line"><img src="01_5AM.jpg" alt=""><i></i>₽</div>
+  <div class="quote-line"><img src="09_CU50.jpg" alt=""><i></i>₽</div>
+  <div class="quote-line"><img src="03_BC10.jpg" alt=""><i></i>₽</div>
+ </div>
+ <div class="coupon">Промокод<span>••••••</span></div>
+</div>
+<div class="intro"><strong>Ответьте на 4 вопроса.</strong><p>Специалист VELUM учтёт ваши пожелания, проверит наличие и&nbsp;подготовит подборку с&nbsp;ценами и&nbsp;персональным промокодом.</p></div>
+<div class="start"><button class="pill" data-go="directions">Начать подбор</button><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Бесплатно · Около минуты</span></div></section></main>
+<dialog aria-labelledby="heading"><button aria-label="Закрыть" class="close">×</button><h2 id="heading"></h2><div id="body"></div></dialog>
+<script src="products.js"></script><script src="home.js"></script><script src="selection-data.js"></script><script src="sections.js"></script></body></html>
