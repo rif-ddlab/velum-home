@@ -159,7 +159,6 @@ h1 span,#personal h2 span{color:var(--lime)}
 }
 
 @media (prefers-reduced-motion:no-preference){
- @media screen{[data-awaiting-entry]{opacity:0!important;pointer-events:none}}
  @keyframes panel-in{from{opacity:0;translate:36px 0}}
  @keyframes answer-in{from{opacity:0;translate:0 16px}}
  @keyframes dim-in{from{opacity:0}}
@@ -171,12 +170,6 @@ h1 span,#personal h2 span{color:var(--lime)}
  dialog[open] .quiz-choice:nth-child(n+4){animation-delay:.3s}
  dialog[open] .quiz-choice:focus-visible{animation:none}
 }
-@media screen and (prefers-reduced-motion:no-preference){
- :is(#collections,#personal,.support,#footer)[style*="--entry-opacity"] > *{
-   opacity:var(--entry-opacity);
- }
-}
-
 /* Direction covers and compact portrait links */
 #topics .all{display:flex}
 #topics .section-top h2{font-size:clamp(34px,4vw,56px);line-height:1.08;letter-spacing:-.055em}

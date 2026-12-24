@@ -629,12 +629,32 @@
     font-size: 15px;
   }
 }
+.vp-tilt, .vp-tilt img {
+  position: absolute;
+  inset: 0;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .vp-open img {
+  .vp-open .vp-photo:not(.vp-cartridge) img,
+  .vp-open .vp-tilt {
     transition: transform 0.5s ease;
   }
-  .vp-open:hover .vp-photo:not(.vp-cartridge) img {
-    transform: rotate(0) scale(1.05);
+  .vp-open:hover .vp-photo:not(.vp-cartridge) img,
+  .vp-open:hover .vp-tilt {
+    transform: rotate(var(--turn, 0deg)) scale(1.05);
+  }
+  /* Extend the photo into the exposed corners without enlarging the cartridge. */
+  .vp-tilt::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--shot) center / cover;
+    transition: transform .5s ease, filter .5s ease;
+  }
+  .vp-open:hover .vp-tilt::before {transform: scale(1.3);filter: blur(5px);mask-image: radial-gradient(circle closest-side, transparent 80%, #000 88%)}
+  .vp-tilt img {
+    --edge: transparent, #000 7%, #000 93%, transparent;
+    mask-image: linear-gradient(to right, var(--edge)), linear-gradient(to bottom, var(--edge));
+    mask-composite: intersect;
   }
 }
 @media (max-width: 739px) {

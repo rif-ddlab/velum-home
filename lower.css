@@ -125,8 +125,6 @@ summary::-webkit-details-marker{display:none}
  .process-track:after{content:"";display:block;height:135svh}
  #production{position:sticky;top:var(--pin,0px);padding-block:clamp(24px,5svh,84px)}
  .process article{transition:flex-grow .42s cubic-bezier(.22,.7,.25,1)}
- .process p{animation:stage-copy .22s .18s both}
- @keyframes stage-copy{from{opacity:0}to{opacity:1}}
 }
 @media(min-width:740px) and (prefers-reduced-motion:no-preference){
  .process article{min-height:clamp(360px,min(56svh, max(420px,35vw)),540px)}

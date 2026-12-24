@@ -69,16 +69,21 @@
     '089': 'powder', '247': 'powder',
     '013': 'dual-mint', '053': 'dual-plum', '091': 'dual-plum', '103': 'dual-plum',
   }
-  function picture(x) {
+  // The cartridge photos already include the tilt, unlike the vial cutouts.
+  const straighten = { solution: 15, powder: -18.5, 'dual-mint': -8, 'dual-plum': 8 }
+  function picture(x, catalog = false) {
     const master = artwork[x.id]
     const vial = x.form === 'Флакон'
     const color = info[x.name]?.color || '#e3e9db'
     const alt = master ? [x.name, x.form, x.pack].filter(Boolean).join(' · ') : x.form
     const sample = x.form === forms[3] ? 'dual-mint' : x.form === forms[2] ? 'powder' : 'solution'
-    const file = vial ? (master || 'vial') + '.webp' : (cartridgePhotos[master] || sample) + '.webp'
-    return `<div class="vp-photo${vial ? '' : ' vp-cartridge'}" style="--tint:${color}">
-      <img loading="lazy" decoding="async" alt="${esc(alt)}" src="catalogue/${file}">
-    </div>`
+    const asset = vial ? (master || 'vial') : (cartridgePhotos[master] || sample)
+    const src = 'catalogue/' + asset + '.webp'
+    const img = `<img loading="lazy" decoding="async" alt="${esc(alt)}" src="${src}">`
+    const content = catalog && !vial
+      ? `<div class="vp-tilt" style="--turn:${straighten[asset]}deg;--shot:url('${src}')">${img}</div>`
+      : img
+    return `<div class="vp-photo${vial ? '' : ' vp-cartridge'}" style="--tint:${color}">${content}</div>`
   }
   let params, route, id
   function goto(path) {
@@ -401,7 +406,7 @@
         const card = el(grid, 'article', 'vp-card')
         function draw(x) {
           card.innerHTML =
-            link('product/' + x.id, picture(x) + '<h3>' + esc(x.name) + '</h3>', 'vp-open') +
+            link('product/' + x.id, picture(x, true) + '<h3>' + esc(x.name) + '</h3>', 'vp-open') +
             '<small>' +
             x.form +
             '</small><div class="vp-row">' +
