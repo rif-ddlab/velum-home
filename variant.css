@@ -12,11 +12,18 @@ header{width:calc(100% - 96px);max-width:1344px}
 nav{justify-content:flex-start;gap:clamp(18px,2.1vw,36px);max-width:none}
 nav button,.bar button{font-weight:450}
 nav button:hover,.menu:hover{color:var(--lime)}
- .bar .cart{--bag-bg:var(--lime);display:grid;place-items:center;flex:none;width:46px;height:46px;padding:0;border-radius:50%;color:var(--ink);background:var(--bag-bg)}
-.bar .cart svg{display:block;width:27px;height:27px}
-.bar .cart:hover{--bag-bg:#f4ffce}
-.bar .cart[data-count]:not([data-count=""]):after{right:-5px;top:-4px;background:var(--ink);color:white;border:1px solid var(--lime);border-radius:14px;padding:0 3px;box-sizing:border-box;line-height:18px}
-@media(max-width:939px){.bar .cart{width:42px;height:42px}.bar .cart svg{width:25px;height:25px}}
+body > .cart[hidden]{display:none}
+body > .cart{
+ position:fixed;z-index:40;
+ right:calc(24px + env(safe-area-inset-right));
+ bottom:calc(24px + env(safe-area-inset-bottom));
+ box-shadow:0 6px 22px #142a2033,0 1px 4px #142a201a;}
+.bar .cart,body > .cart{--bag-bg:var(--lime);display:grid;place-items:center;flex:none;width:58px;height:58px;padding:0;border-radius:50%;color:var(--ink);background:var(--bag-bg)}
+.bar .cart{width:46px;height:46px}
+.bar .cart svg,body > .cart svg{display:block;width:27px;height:27px}
+.velum-home .bar .cart:hover,body > .cart:hover{color:var(--ink);--bag-bg:#f4ffce}
+.cart[data-count]:not([data-count=""]):after{right:-5px;top:-4px;background:var(--ink);color:white;border:1px solid var(--lime);border-radius:14px;padding:0 3px;box-sizing:border-box;line-height:18px}
+@media(max-width:939px){.bar .cart{width:42px;height:42px}body > .cart{width:52px;height:52px;right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom))}.bar .cart svg,body > .cart svg{width:25px;height:25px}}
 .bar form,.hero .outline{border-radius:999px;background:#1a2a1c38;backdrop-filter:blur(16px);border:1px solid #ffffff85;color:white}
 .bar form{max-width:318px;padding-inline:18px}
 .bar input::placeholder{color:#fffffff5}

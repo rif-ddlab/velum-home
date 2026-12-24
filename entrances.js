@@ -64,10 +64,12 @@
   const panels = new Set(document.querySelectorAll('#collections,#personal,.support,#footer'))
   const clamp = value => Math.max(0, Math.min(1,value))
   const smooth = value => value*value*(3-2*value)
+  const starts = new Map()
   let frame = 0
 
   function finish(panel) {
     panels.delete(panel)
+    starts.delete(panel)
     panel.style.removeProperty('clip-path')
     panel.style.removeProperty('--entry-opacity')
     if (!panels.size) {
@@ -83,23 +85,36 @@
     const height = innerHeight
     const bounds = Array.from(panels, panel => [panel,panel.getBoundingClientRect()])
     for (const [panel,rect] of bounds) {
+      if (!rect.height) continue
       const shown = height - rect.top
-      const side = Math.min(144,rect.width*.23,height*.16)
-      const end = Math.min(height*.56,rect.height*.92)
-      if (shown >= end || reduced.matches) {
+      const threshold = Math.min(height*.2, rect.height*.4)
+      // No exposed sliver at rest. Once triggered, complete the reveal even
+      // if the user stops scrolling immediately.
+      if (shown < threshold) {
+        starts.delete(panel)
+        panel.style.clipPath = 'inset(100% 0 0)'
+        continue
+      }
+      if (shown >= height*.65 || reduced.matches) {
         finish(panel)
         continue
       }
-      if (shown < 0 && !panel.style.clipPath) continue
-      // Keep the bottom offscreen even when the user stops mid-reveal.
-      const offset = Math.min(side*.55,end*.18)
-      const progress = clamp((shown-offset)/(end-offset))
-      const top = offset*(1-smooth(clamp(progress/.55)))
-      const spread = smooth(clamp((progress-.09)/.91))
+      const now = performance.now()
+      if (!starts.has(panel)) starts.set(panel, {time:now, offset:shown})
+      const {time,offset} = starts.get(panel)
+      const progress = clamp((now-time)/1150)
+      if (progress === 1) {
+        finish(panel)
+        continue
+      }
+      const side = Math.min(128,rect.width*.23,height*.14)
+      const top = offset*(1-smooth(clamp(progress/.68)))
+      const spread = smooth(clamp((progress-.2)/.8))
       const x = (rect.width-side)*(1-spread)/2
       const radius = side*.24
       panel.style.clipPath = 'inset('+top+'px '+x+'px 0 round '+radius+'px '+radius+'px 0 0)'
-      panel.style.setProperty('--entry-opacity',smooth(clamp((progress-.81)/.19)))
+      panel.style.setProperty('--entry-opacity',smooth(clamp((progress-.55)/.45)))
+      schedule()
     }
   }
 

@@ -6,7 +6,28 @@ const picks=['SM10','CU50','MS10','BC10','ADA5','DS2','5AM','AR50'].map((sku,i)=
  const options=variants.filter(x=>x.name===active.name&&x.form===active.form).sort((a,b)=>parseInt(a.pack)-parseInt(b.pack))
  return {name:names[i],active,options}
 })
+const headerCart=$('.bar .cart')
+const floatingCart=headerCart.cloneNode(true)
+floatingCart.hidden=true
+dialog.before(floatingCart)
+new IntersectionObserver(([entry])=>{
+ floatingCart.hidden=entry.boundingClientRect.bottom>0
+}).observe($('header'))
+
 const bag=new Map()
+try {
+ for(const [id,n] of JSON.parse(sessionStorage.getItem('velumBag')||'[]')){
+  if(Number.isSafeInteger(n)&&n>0&&variants.some(x=>x.id===id&&demoPrices[x.sku]))bag.set(id,n)
+ }
+}catch{}
+function syncBag(){
+ try{sessionStorage.setItem('velumBag',JSON.stringify([...bag]))}catch{}
+ const count=[...bag.values()].reduce((a,b)=>a+b,0)||''
+ headerCart.dataset.count=floatingCart.dataset.count=count
+ for(const node of document.querySelectorAll('.buy[data-id]'))orderControls(node,variants.find(x=>x.id===node.dataset.id))
+ window.dispatchEvent(new Event('bagchange'))
+}
+syncBag()
 const fmt=n=>n.toLocaleString('ru-RU').replace(/ (?!.* )/,' ')
 function el(parent,tag,cls,label,run){
  const n=document.createElement(tag);n.className=cls;n.textContent=label||'';if(run)n.onclick=run;parent.append(n);return n
@@ -17,42 +38,19 @@ function orderControls(parent,x){
  parent.replaceChildren()
  function update(n){
  if(n)bag.set(x.id,n);else bag.delete(x.id)
- for(const node of document.querySelectorAll('.buy[data-id="'+x.id+'"]'))orderControls(node,x)
+ syncBag()
  if(dialog.open&&title.textContent==='Корзина')openScreen('cart')
- $('.cart').dataset.count=[...bag.values()].reduce((a,b)=>a+b,0)||''
  }
  parent.dataset.id=x.id
  if(!count){
- const buy=action(parent,'pill','В корзину',()=>update(1));buy.disabled=!demoPrices[x.sku]
+ if(demoPrices[x.sku]) action(parent,'pill','В корзину',()=>update(1))
+ else action(parent,'pill','Уточнить цену',()=>{location.hash='/contact?sku='+encodeURIComponent(x.name+' · '+x.sku)})
  }else{
  const box=el(parent,'div','counter')
  action(box,'','−',()=>update(count-1)).ariaLabel='Уменьшить количество'
  action(box,'',count+' шт.',()=>openScreen('cart'))
  action(box,'','+',()=>update(count+1)).ariaLabel='Увеличить количество'
  }
-}
-function renderBag(parent){
- if(!bag.size)return el(parent,'p','','В корзине пока нет товаров.')
- let sum=0
- for(const [id,n] of bag){
- const x=variants.find(v=>v.id===id),price=demoPrices[x.sku]*n;sum+=price
- const row=el(parent,'div','bagrow')
- el(row,'strong','',x.name+' · '+x.pack+' · '+fmt(price)+' ₽')
- orderControls(el(row,'div','buy'),x)
- action(row,'remove','Удалить',()=>{bag.delete(id);document.querySelectorAll('.buy[data-id="'+id+'"]').forEach(node=>orderControls(node,x));$('.cart').dataset.count=[...bag.values()].reduce((a,b)=>a+b,0)||'';openScreen('cart')})
- }
- el(parent,'p','', 'Итого '+fmt(sum)+' ₽')
-}
-function renderOffer(parent,x){
- el(parent,'p','',fmt(demoPrices[x.sku])+' ₽')
- orderControls(el(parent,'div','buy'),x)
- el(parent,'p','','Паспорт партии пока недоступен.')
-}
-function firstQuestion(parent){
- el(parent,'p','quiz-question','Вопрос 1 из 4 · Выберите один вариант')
- ;['Стать стройнее','Сохранить упругость и свежесть кожи','Чувствовать больше энергии','Лучше высыпаться','Стать сильнее и быстрее восстанавливаться','Улучшить память и концентрацию','Усилить сексуальное желание'].forEach(label=>{
- const choice=action(parent,'row quiz-choice',label,()=>{parent.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===choice)))})
- })
 }
 function drawCard(card,p){
  const x=p.active,price=demoPrices[x.sku],view=()=>openScreen(x.id)
@@ -68,7 +66,7 @@ function drawCard(card,p){
  function options(){
  title.textContent=p.name;panel.replaceChildren();el(panel,'p','','Выберите фасовку')
  for(const v of p.options){
- const btn=action(panel,'row',v.pack+' · '+(demoPrices[v.sku]?fmt(demoPrices[v.sku])+' ₽':'Цена уточняется'),()=>{choose(v);dialog.close()})
+ const btn=action(panel,'row',v.pack+(demoPrices[v.sku]?' · '+fmt(demoPrices[v.sku])+' ₽':''),()=>{choose(v);dialog.close()})
  btn.setAttribute('aria-pressed',String(v===x))
  }
  dialog.classList.add('packs');dialog.addEventListener('close',()=>dialog.classList.remove('packs'),{once:true});dialog.showModal()
@@ -81,7 +79,7 @@ function drawCard(card,p){
   picker.setAttribute('aria-haspopup','dialog')
  }else el(tags,'span','dose',x.pack)
  const cost=el(content,'div','cost')
- el(cost,'span',price?'':'pending',price?fmt(price)+' ₽':'Цена уточняется')
+ if(price)el(cost,'span','',fmt(price)+' ₽')
  if(price){let points=el(cost,'span','points','+'+fmt(Math.round(price*.3))+' баллов');el(points,'small','','за первый заказ')}
  const actions=el(content,'div','tile-actions')
  orderControls(el(actions,'div','buy'),x)

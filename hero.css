@@ -2,7 +2,8 @@
 .velum-home .hero{color:var(--ink);background:var(--paper);min-height:0;border-radius:0;padding:0}
 .velum-home .hero:before,.velum-home .hero:after{display:none}
 .velum-home header,.velum-home .copy{width:min(1280px,100% - 64px)}
-.velum-home .brand img{filter:none}
+.velum-home .brand img{filter:none;position:relative;bottom:clamp(3px,.3vw,4px)}
+.velum-home .bar .menu svg{display:block}
 .velum-home .bar{border-color:#1f302528}
 .velum-home .bar form{background:#eeefe7;border-color:transparent;color:inherit}
 .velum-home .bar input::placeholder{color:#516154}

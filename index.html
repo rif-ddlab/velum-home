@@ -3,19 +3,19 @@
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="sections.css?v=topics-1">
 <link rel="stylesheet" href="variant.css?v=topics-2"><link rel="stylesheet" href="lower.css">
 <link rel="stylesheet" href="hero.css">
-<body id="top"><main><section class="hero">
+<link rel="stylesheet" href="pages.css"><body id="top"><main id="homepage"><section class="hero">
 <header><div class="bar"><a class="brand" href="./" aria-label="VELUM — главная"><img src="velum.svg" width="128" alt="VELUM"></a>
 <nav><button data-go="catalog">Каталог</button><button data-go="quiz">Подбор</button><button data-go="calc">Калькулятор</button><button data-go="docs">Документы</button></nav>
 <form id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input aria-label="Поиск по каталогу" placeholder="Поиск по каталогу" type="search" autocomplete="off"></form>
-<button class="pill contact" data-go="contact">Связаться</button><button aria-label="Корзина" class="cart" data-go="cart"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9.5 10V7.6a4.5 4.5 0 0 1 9 0V10" stroke-width="2.2"/><path fill="currentColor" stroke="none" d="M7.3 8h13.4a2.8 2.8 0 0 1 2.8 2.5l1 10.1a4 4 0 0 1-4 4.4h-13a4 4 0 0 1-4-4.4l1-10.1A2.8 2.8 0 0 1 7.3 8Z"/><path stroke="var(--bag-bg)" stroke-width="2" d="M10 13a4 4 0 0 0 8 0"/></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<button class="pill contact" data-go="contact">Связаться</button><a class="vp-user" href="#/orders" aria-label="Личный кабинет" title="Личный кабинет"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c0-4 3.2-6 7.5-6s7.5 2 7.5 6"/></svg></a><button aria-label="Корзина" class="cart" aria-haspopup="dialog" data-go="cart"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9.5 10V7.6a4.5 4.5 0 0 1 9 0V10" stroke-width="2.2"/><path fill="currentColor" stroke="none" d="M7.3 8h13.4a2.8 2.8 0 0 1 2.8 2.5l1 10.1a4 4 0 0 1-4 4.4h-13a4 4 0 0 1-4-4.4l1-10.1A2.8 2.8 0 0 1 7.3 8Z"/><path stroke="var(--bag-bg)" stroke-width="2" d="M10 13a4 4 0 0 0 8 0"/></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
 <div class="copy">
  <h1>Пептиды, проверенные <span>в&nbsp;лаборатории</span></h1>
  <p>Современная наука о&nbsp;стройности,<br> красоте и молодости</p>
  <div class="actions">
   <div class="showcase">
    <span class="show-title">Каталог<br>пептидов</span>
-   <aside class="sample" aria-label="Примеры товаров">
-<button class="product"><span class="vial-view"><img src="vials/BC10.webp" alt=""><canvas aria-hidden="true"></canvas></span><span aria-live="polite"><strong></strong><span class="pack"></span><b>Цена уточняется</b></span></button>
+   <aside class="sample" aria-label="Товары VELUM">
+<button class="product"><span class="vial-view"><img src="vials/BC10.webp" alt=""><canvas aria-hidden="true"></canvas></span><span aria-live="polite"><strong></strong><span class="pack"></span></span></button>
 <div class="slides" aria-label="Выбор товара"></div>
 <button class="plus" aria-label="Посмотреть вариант товара">+</button></aside>
    <button class="pill" data-go="catalog">Открыть каталог</button>
@@ -87,7 +87,7 @@
     <button style="left:76%;top:60%" aria-expanded="false">Картридж</button>
     <button style="left:45%;top:71%" aria-expanded="false">Многоразовая ручка</button>
    </div>
-   <figcaption>Пример комплектации</figcaption>
+   <figcaption>Комплектация</figcaption>
   </figure>
 </div>
 <div class="terms">
@@ -121,7 +121,7 @@
  <div class="final-pick"><h3>Ещё определяетесь с выбором?</h3><button class="pill" data-go="quiz">Получить персональную подборку</button></div>
 </section>
 </main>
-<footer id="footer" class="block lower">
+<main id="pages" hidden tabindex="-1"></main><footer id="footer" class="block lower">
  <div class="foot-brand">
   <div class="signature">
    <a href="#top" aria-label="VELUM — наверх"></a>
@@ -147,7 +147,7 @@
    <button data-go="catalog">Каталог пептидов</button><button data-go="quiz">Персональный подбор</button><button data-go="delivery">Доставка и оплата</button><button data-go="bonus">Кешбэк и баллы</button><button data-go="returns">Условия возврата</button><a href="#faq">Частые вопросы</a><button data-go="orders">Мои заказы</button>
   </details>
   <details open><summary>О VELUM</summary>
-   <a href="#production">О компании</a><button data-go="quality">Как мы проверяем качество</button><button data-go="docs">Документы и сертификаты</button><button data-go="blog">Блог</button><button data-go="business">Оптовым покупателям</button><a href="#contacts">Контакты</a>
+   <a href="#/about">О компании</a><button data-go="quality">Как мы проверяем качество</button><button data-go="docs">Документы и сертификаты</button><button data-go="blog">Блог</button><button data-go="business">Оптовым покупателям</button><a href="#/contact">Контакты</a>
   </details>
 <details class="legal" open><summary>Правовая информация</summary><div><button data-legal>Реквизиты продавца</button><button data-legal>Публичная оферта</button><button data-legal>Пользовательское соглашение</button><button data-legal>Политика конфиденциальности</button><button data-legal>Согласие на обработку персональных данных</button><button data-legal>Отказ от ответственности</button><button data-legal>Политика использования файлов cookie</button></div></details>
   </div>
@@ -161,4 +161,4 @@
 </footer>
 
 <dialog aria-labelledby="heading"><button aria-label="Закрыть" class="close">×</button><h2 id="heading"></h2><div id="body"></div></dialog>
-<script src="products.js"></script><script src="home.js?v=showcase"></script><script src="selection-data.js"></script><script src="sections.js?v=topics-1"></script><script src="lower.js"></script><script src="entrances.js?v=5"></script><script type="module" src="kit.js"></script><script type="module" src="vial.js?v=sharp-1"></script></body></html>
+<script src="products.js"></script><script src="home.js?v=showcase"></script><script src="selection-data.js"></script><script src="sections.js?v=topics-1"></script><script src="lower.js"></script><script src="store-data.js"></script><script src="pages.js"></script><script src="entrances.js?v=6"></script><script type="module" src="kit.js"></script><script type="module" src="vial.js?v=sharp-1"></script></body></html>
