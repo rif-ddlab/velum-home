@@ -26,12 +26,12 @@ function openScreen(key,q='',topic=''){
  for(const id of links){let b=add('button',({quiz:'Подбор',directions:'Начать подбор',catalog:key==='menu'?'Каталог':'Открыть каталог'})[id]||screens[id][0]);b.dataset.go=id;b.className=key==='menu'?'row':'pill'}
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
- if(key==='catalog'||key==='docs'){
+ if(key==='catalog'||key==='docs'||key==='kits'){
  const input=add('input','');input.type='search';input.placeholder='Поиск по каталогу';input.setAttribute('aria-label',input.placeholder);input.value=q
  const list=add('div','')
  function render(){
  list.replaceChildren();let v=input.value.trim().toLowerCase()
- const pool=topic?variants.filter(x=>linesById[x.id]?.includes(topic)):variants;let rows=pool.filter(x=>[x.name,x.sku,x.id].some(t=>t.toLowerCase()===v))
+ const pool=key==='kits'?variants.filter(x=>/картридж|ручка/i.test(x.form)):topic?variants.filter(x=>linesById[x.id]?.includes(topic)):variants;let rows=pool.filter(x=>[x.name,x.sku,x.id].some(t=>t.toLowerCase()===v))
  if(!rows.length)rows=pool.filter(x=>[x.name,x.sku,x.id].some(t=>t.toLowerCase().includes(v)))
  if(!rows.length)add('p','Ничего не найдено. Проверьте название или артикул.',list)
  for(const x of rows){let b=add('button',x.name,list);b.className='row';b.dataset.go=x.id;add('small',x.form+' · '+x.pack+' · '+x.sku+' · '+x.id,b)}
@@ -49,17 +49,39 @@ dialog.addEventListener('close',()=>search.reset())
 
 const featured=['048','008','019','077','099'].map(id=>variants.find(x=>x.id==='V32-'+id))
 const slides=document.querySelector('.slides')
+let slideTimer, sampleVisible=false
+function syncSlideTimer(){
+ if(!slideTimer||slideTimer.playState==='finished')return
+ if(sampleVisible&&!document.hidden)slideTimer.play()
+ else slideTimer.pause()
+}
+new IntersectionObserver(([entry])=>{
+ sampleVisible=entry.isIntersecting
+ syncSlideTimer()
+}).observe(slides.closest('.sample'))
+document.addEventListener('visibilitychange',syncSlideTimer)
 function showProduct(position){
+ if(slideTimer){
+  slideTimer.onfinish=null
+  slideTimer.cancel()
+ }
  const x=featured[position],card=document.querySelector('.sample')
- card.querySelector('img').src=['03_BC10','01_5AM','05_ADA5','06_DS2','09_CU50'][position]+'.jpg'
+ card.dataset.slide=position
+ card.dispatchEvent(new CustomEvent('vialchange',{detail:x}))
+ card.querySelector('img').src='vials/'+x.sku+'.webp'
  card.querySelector('strong').textContent=x.name
  card.querySelector('.pack').textContent=x.form+' · '+x.pack
  for(const button of card.querySelectorAll('.product,.plus'))button.dataset.go=x.id
  Array.from(slides.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===position)))
+ const fill=slides.children[position].firstElementChild
+ slideTimer=fill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5000,fill:'forwards'})
+ slideTimer.onfinish=()=>showProduct((position+1)%featured.length)
+ syncSlideTimer()
 }
 featured.forEach((x,i)=>{
  const el=document.createElement('button')
  el.setAttribute('aria-label',x.name+' '+x.pack)
+ el.append(document.createElement('span'))
  el.onclick=()=>showProduct(i)
  slides.append(el)
 })

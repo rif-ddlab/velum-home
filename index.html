@@ -1,20 +1,34 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VELUM — Пептиды, проверенные в лаборатории</title>
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="sections.css">
-<body><main><section class="hero">
+<!doctype html><html lang="ru" class="velum-home"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VELUM — Пептиды, проверенные в лаборатории</title>
+<link rel="preload" as="image" href="VELUM-Portrait-B-v02.png" fetchpriority="high">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="sections.css?v=topics-1">
+<link rel="stylesheet" href="variant.css?v=topics-2"><link rel="stylesheet" href="lower.css">
+<link rel="stylesheet" href="hero.css">
+<body id="top"><main><section class="hero">
 <header><div class="bar"><a class="brand" href="./" aria-label="VELUM — главная"><img src="velum.svg" width="128" alt="VELUM"></a>
 <nav><button data-go="catalog">Каталог</button><button data-go="quiz">Подбор</button><button data-go="calc">Калькулятор</button><button data-go="docs">Документы</button></nav>
 <form id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input aria-label="Поиск по каталогу" placeholder="Поиск по каталогу" type="search" autocomplete="off"></form>
-<button class="pill contact" data-go="contact">Связаться</button><button aria-label="Корзина" class="cart" data-go="cart"><span>Корзина</span><svg viewBox="0 0 24 24"><path d="M1 3h3l3 13h13l2-10H5"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
-<div class="copy"><h1>Пептиды, проверенные<br> в&nbsp;лаборатории</h1><p>Современная наука о&nbsp;стройности,<br> красоте и молодости</p><div class="actions"><button class="pill" data-go="catalog">Открыть каталог</button><button class="pill outline" data-go="quiz">Получить персональную подборку</button></div></div>
-<aside class="sample" aria-label="Примеры товаров">
-<button class="product"><img src="03_BC10.jpg" alt=""><span aria-live="polite"><strong></strong><span class="pack"></span><b>Цена уточняется</b></span></button>
+<button class="pill contact" data-go="contact">Связаться</button><button aria-label="Корзина" class="cart" data-go="cart"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9.5 10V7.6a4.5 4.5 0 0 1 9 0V10" stroke-width="2.2"/><path fill="currentColor" stroke="none" d="M7.3 8h13.4a2.8 2.8 0 0 1 2.8 2.5l1 10.1a4 4 0 0 1-4 4.4h-13a4 4 0 0 1-4-4.4l1-10.1A2.8 2.8 0 0 1 7.3 8Z"/><path stroke="var(--bag-bg)" stroke-width="2" d="M10 13a4 4 0 0 0 8 0"/></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<div class="copy">
+ <h1>Пептиды, проверенные <span>в&nbsp;лаборатории</span></h1>
+ <p>Современная наука о&nbsp;стройности,<br> красоте и молодости</p>
+ <div class="actions">
+  <div class="showcase">
+   <span class="show-title">Каталог<br>пептидов</span>
+   <aside class="sample" aria-label="Примеры товаров">
+<button class="product"><span class="vial-view"><img src="vials/BC10.webp" alt=""><canvas aria-hidden="true"></canvas></span><span aria-live="polite"><strong></strong><span class="pack"></span><b>Цена уточняется</b></span></button>
 <div class="slides" aria-label="Выбор товара"></div>
-<button class="plus" aria-label="Посмотреть вариант товара">+</button></aside></section>
+<button class="plus" aria-label="Посмотреть вариант товара">+</button></aside>
+   <button class="pill" data-go="catalog">Открыть каталог</button>
+  </div>
+  <button class="pill outline" data-go="quiz"><span>Персональная<br>подборка</span><span>Начать подбор</span></button>
+ </div>
+</div>
+</section>
 <section class="perks" aria-label="Преимущества">
-<button data-go="quality"><svg viewBox="0 0 36 36"><path d="M10 4h16M13 4v9L3 30q-1 2 2 2h26q3 0 2-2L23 13V4M9 20h18"/></svg><span>Проверка <span class="line">каждой партии</span><small>Образцы проходят<br> лабораторный анализ</small></span></button>
-<button data-go="bonus"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15"/><path d="M12 25l12-14"/><circle cx="13" cy="13" r="2"/><circle cx="23" cy="23" r="2"/></svg><span>Кешбэк <span class="line">до 30%</span><small>За первый заказ — сразу<br> 30% баллами</small></span></button>
-<button data-go="delivery"><svg viewBox="0 0 36 36"><path d="M6 26H1V8h21v18H12M22 13h7l6 8v5h-4M22 26h3"/><circle cx="9" cy="27" r="3"/><circle cx="28" cy="27" r="3"/></svg><span>Бесплатная доставка<small>По России в ПВЗ СДЭК<br> от 5 000 ₽</small></span></button>
-<button data-go="contact"><svg viewBox="0 0 36 36"><path d="M9 6h18a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H17l-8 6v-6a6 6 0 0 1-6-6V12a6 6 0 0 1 6-6zM10 14h16M10 20h11"/></svg><span>Бесплатная консультация<small>Поможем разобраться в пептидах<br> и сделать уверенный выбор</small></span></button>
+<button data-go="quality"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 5h14v4h-1v8l11 17q3 6-4 6H9q-7 0-4-6l11-17V9h-1a2 2 0 0 1 0-4Z"/><rect x="13" y="5" width="18" height="4" rx="2"/><path class="cut" d="M20 10h4v8l4 6q-3 2-7 0t-6 1l5-7Z"/><path class="mark" d="m17 32 3 3 7-7"/></svg><span>Проверка <span class="line">каждой партии</span><small>Образцы проходят<br> лабораторный анализ</small></span></button>
+<button data-go="bonus"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M18 5q4-5 8 0 2 2 5 2 6-1 6 6 0 3 2 5 5 4 0 8-2 2-2 5 0 7-6 6-3 0-5 2-4 5-8 0-2-2-5-2-7 1-6-6 0-3-2-5-5-4 0-8 2-2 2-5-1-7 6-6 3 0 5-2Z"/><path class="mark" d="m16 29 12-14"/><g class="accent"><circle cx="16" cy="16" r="3"/><circle cx="28" cy="28" r="3"/></g></svg><span>Кешбэк <span class="line">до 30%</span><small>За первый заказ — сразу<br> 30% баллами</small></span></button>
+<button data-go="delivery"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="9" width="25" height="23" rx="4"/><path d="M26 15h7q2 0 3 2l6 8v5q0 2-2 2H25Z"/><path class="accent" d="M30 19h3l4 6h-7Z"/><path class="mark" d="M8 17h11M8 22h6"/><g stroke="var(--tile)" stroke-width="2"><circle cx="12" cy="33" r="5.5"/><circle cx="33" cy="33" r="5.5"/></g></svg><span>Бесплатная доставка<small>По России в ПВЗ СДЭК<br> от 5 000 ₽</small></span></button>
+<button data-go="contact"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 21C3 11 11 5 22 5s19 6 19 16-8 16-19 16q-3 0-6-1l-9 5 1-9Q3 28 3 21Z"/><g class="accent"><circle cx="13" cy="21" r="2.6"/><circle cx="22" cy="21" r="2.6"/><circle cx="31" cy="21" r="2.6"/></g></svg><span>Бесплатная консультация<small>Поможем разобраться в пептидах<br> и сделать уверенный выбор</small></span></button>
 </section><section id="collections" class="block">
 <div class="section-top"><h2>Подборки VELUM</h2><button class="all" data-go="catalog">Весь каталог</button></div>
 <div class="tabs"><button aria-pressed="true">Популярное</button><button aria-pressed="false">Со скидкой</button>
@@ -22,7 +36,7 @@
 <div id="rail" aria-label="Подборки товаров"></div><div class="pager"><div id="dots"></div><button class="swipe">Смахните</button></div></section>
 <section id="topics" class="block"><div class="section-top"><h2>Выберите направление</h2><button class="all" data-go="catalog">Весь каталог</button></div><div class="topic-grid"></div></section>
 <section id="personal" class="block"><div class="eyebrow">Персональный подбор</div>
-<h2>Получите персональную<br>подборку и&nbsp;скидку до&nbsp;30%</h2>
+<h2>Получите персональную<br>подборку и&nbsp;скидку <span>до&nbsp;30%</span></h2>
 <div class="illustration" role="img" aria-label="Подборка с ценами и персональным промокодом">
  <div class="quote-sheet">
   <div class="quote-title"><img src="velum.svg" alt="">Подборка</div>
@@ -33,6 +47,118 @@
  <div class="coupon">Промокод<span>••••••</span></div>
 </div>
 <div class="intro"><strong>Ответьте на 4 вопроса.</strong><p>Специалист VELUM учтёт ваши пожелания, проверит наличие и&nbsp;подготовит подборку с&nbsp;ценами и&nbsp;персональным промокодом.</p></div>
-<div class="start"><button class="pill" data-go="directions">Начать подбор</button><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Бесплатно · Около минуты</span></div></section></main>
+<div class="start"><button class="pill" data-go="directions">Начать подбор</button><span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 5v7l5 3"/></svg>Бесплатно · Около минуты</span></div></section><div class="process-track">
+<section id="production" class="block lower" aria-labelledby="process-title">
+ <div class="process-head">
+  <h2 id="process-title">Как проверяют<br>пептиды VELUM</h2>
+ </div>
+ <div class="process">
+  <article>
+   <img src="velum-batch.jpg" alt="Флаконы VELUM BPC-157 10 мг" loading="lazy">
+   <button aria-expanded="true" aria-controls="batch-info"><span>01</span>Номер партии</button>
+   <p id="batch-info">Каждой партии присваивают номер. Ищите его на упаковке, чтобы найти результаты проверки именно вашей партии.</p>
+  </article>
+  <article>
+   <img src="lab.png" alt="" loading="lazy">
+   <button aria-expanded="false" aria-controls="test-info"><span>02</span>Проверка <br>в лаборатории</button>
+   <p id="test-info" hidden>Образцы из партии отправляют в лабораторию. В результатах анализа указывают, какие показатели проверили и что показали измерения.</p>
+  </article>
+  <article>
+   <img src="report.jpg" alt="" loading="lazy">
+   <button aria-expanded="false" aria-controls="report-info"><span>03</span>Паспорт <br>анализа</button>
+   <p id="report-info" hidden>В паспорте указаны результаты проверки. Сверьте название пептида и номер партии с данными на упаковке.</p>
+  </article>
+ </div>
+ <button class="pill" data-go="docs">Посмотреть документы</button>
+</section>
+</div>
+<section id="order" class="block lower">
+<div class="feature">
+ <div class="bundle">
+ <h2>Одна ручка. <br>Сменные<br>картриджи.</h2>
+ <p>Ручку покупают один раз. Для следующих заказов достаточно выбрать совместимый картридж.</p>
+ <button class="pill" data-go="kits">Выбрать ручку и картриджи <span>↗</span></button>
+ </div>
+ <figure>
+   <div class="kit">
+    <img src="kit.png" loading="lazy" alt="Открытый чехол с многоразовой ручкой, картриджем и иглами">
+    <button style="left:71%;top:23%" aria-expanded="false">Чехол</button>
+    <button style="left:32%;top:55%" aria-expanded="false">Иглы для ручки</button>
+    <button style="left:76%;top:60%" aria-expanded="false">Картридж</button>
+    <button style="left:45%;top:71%" aria-expanded="false">Многоразовая ручка</button>
+   </div>
+   <figcaption>Пример комплектации</figcaption>
+  </figure>
+</div>
+<div class="terms">
+ <article><button data-go="delivery">Доставка по России<small>В ПВЗ СДЭК бесплатно от 5 000 ₽</small></button></article>
+ <article><button data-go="bonus">До 30% баллами<small>За первый и следующие заказы</small></button></article>
+ <article><button data-go="contact">Помощь специалиста<small>Уточнить состав и совместимость</small></button></article>
+</div>
+</section>
+<section id="faq" class="block lower">
+ <div class="answers"><div class="faq-nav">
+ <h2>Частые<br> вопросы</h2>
+</div>
+ <div class="questions">
+ <!-- Рабочие ответы 1–6, условия 7–8 и тексты преимуществ требуют проверки перед публикацией. -->
+ <details open><summary>Можно ли проверить качество пептидов до покупки?</summary><p>В разделе документов найдите товар по названию или артикулу. Если паспорта нет, запросите его у специалиста до оформления заказа.</p><button data-go="docs" class="jump">К документам</button></details>
+ <details><summary>Достаточно ли чистоты 99%, чтобы доверять качеству пептида?</summary><p>Один показатель не описывает всю партию. Сверьте номер партии и название вещества в паспорте, посмотрите, какие проверки проводились и что они показали.</p></details>
+ <details><summary>Почему один и тот же пептид может стоить по-разному?</summary><p>Сравните форму выпуска, количество вещества и состав комплекта. При одинаковом названии эти параметры могут отличаться.</p></details>
+ <details><summary>Что делать, если с заказом что-то не так?</summary><p>Сохраните упаковку и номер заказа. Расскажите специалисту, что произошло, и приложите фотографии, если видны повреждения.</p><button class="jump" data-go="contact">Связаться с нами</button></details>
+ <details><summary>Как быстро я получу заказ?</summary><p>Срок зависит от города и пункта выдачи. Чтобы уточнить дату до оформления заказа, сообщите специалисту свой город.</p><button class="jump" data-go="delivery">Условия доставки</button></details>
+ <details><summary>Нужно ли каждый раз покупать новую ручку?</summary><p>Многоразовую ручку можно оставить. Перед заказом нового картриджа проверьте его совместимость с вашей моделью.</p><button class="jump" data-go="kits">Посмотреть варианты</button></details>
+ <details><summary>Как работает кешбэк?</summary><p>За первый заказ вернём 30% стоимости баллами. За следующие — 10, 20 или 30% в зависимости от статуса. Один балл равен одному рублю.</p><button class="jump" data-go="bonus">О программе лояльности</button></details>
+ <details><summary>Можно ли одновременно получить скидку и кешбэк?</summary><p>Условия зависят от промокода. Уточните у специалиста, начисляются ли баллы на сумму после скидки.</p></details>
+ </div>
+ </div>
+ <div class="support">
+ <div><small>Бесплатная консультация</small>
+ <h3>Почему стоит выбрать <em>VELUM?</em></h3>
+ <p>До покупки можно запросить результаты проверки партии и уточнить комплектацию. За заказы возвращаем до 30% стоимости баллами.</p>
+ <button class="pill" data-go="contact">Задать вопрос специалисту <span aria-hidden="true">↗</span></button></div>
+ </div>
+ <div class="final-pick"><h3>Ещё определяетесь с выбором?</h3><button class="pill" data-go="quiz">Получить персональную подборку</button></div>
+</section>
+</main>
+<footer id="footer" class="block lower">
+ <div class="foot-brand">
+  <div class="signature">
+   <a href="#top" aria-label="VELUM — наверх"></a>
+   <p>Исследовательские пептиды с лабораторной проверкой каждой партии</p>
+  </div>
+  <div class="batch">
+   <h3>Проверить свою партию</h3>
+   <p id="lot-help">Введите номер партии с упаковки</p>
+   <form id="lot">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m8 0h3a2 2 0 0 0 2-2v-3M7 8v8m3-8v8m4-8v8m3-8v8"/></svg>
+    <input required maxlength="80" pattern=".*\S.*" placeholder="Номер партии" aria-label="Номер партии" aria-describedby="lot-help">
+    <button class="pill" aria-label="Найти паспорт партии">Найти паспорт <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></svg></button>
+   </form>
+  </div>
+ </div>
+ <div class="footer-grid">
+  <div id="contacts">
+   <h4>Мы на связи</h4>
+   <p>Поможем разобраться в документах, уточним комплектацию и ответим на вопросы о заказе.</p>
+   <button data-go="contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.3-5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg>Связаться с нами</button>
+  </div>
+  <details open><summary>Покупателям</summary>
+   <button data-go="catalog">Каталог пептидов</button><button data-go="quiz">Персональный подбор</button><button data-go="delivery">Доставка и оплата</button><button data-go="bonus">Кешбэк и баллы</button><button data-go="returns">Условия возврата</button><a href="#faq">Частые вопросы</a><button data-go="orders">Мои заказы</button>
+  </details>
+  <details open><summary>О VELUM</summary>
+   <a href="#production">О компании</a><button data-go="quality">Как мы проверяем качество</button><button data-go="docs">Документы и сертификаты</button><button data-go="blog">Блог</button><button data-go="business">Оптовым покупателям</button><a href="#contacts">Контакты</a>
+  </details>
+<details class="legal" open><summary>Правовая информация</summary><div><button data-legal>Реквизиты продавца</button><button data-legal>Публичная оферта</button><button data-legal>Пользовательское соглашение</button><button data-legal>Политика конфиденциальности</button><button data-legal>Согласие на обработку персональных данных</button><button data-legal>Отказ от ответственности</button><button data-legal>Политика использования файлов cookie</button></div></details>
+  </div>
+ <div class="research">
+  <div class="notice"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.5"/></svg>Только для научных исследований</div>
+  <span lang="en">For Research Use Only. Not for Human Use.</span>
+  <div class="disclaimer"><p class="fine">Вся продукция представлена исключительно для лабораторных и научно-исследовательских целей (Research Use Only). Соединения не являются лекарственными средствами, БАДами или пищевой продукцией, не проходили клинических испытаний и не предназначены для диагностики, лечения или профилактики заболеваний, а также для применения у человека или животных.</p><p class="fine">Приобретая продукцию, вы подтверждаете, что используете её в соответствии с применимым законодательством и несёте полную ответственность за дальнейшее обращение с реактивами. Информация на сайте носит научно-справочный характер и не является публичной офертой или рекомендацией к применению.</p>
+ </div>
+ </div>
+ <div class="copyright"><span>© 2026 VELUM. Все права защищены.</span><a href="#top">Наверх <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></svg></a></div>
+</footer>
+
 <dialog aria-labelledby="heading"><button aria-label="Закрыть" class="close">×</button><h2 id="heading"></h2><div id="body"></div></dialog>
-<script src="products.js"></script><script src="home.js"></script><script src="selection-data.js"></script><script src="sections.js"></script></body></html>
+<script src="products.js"></script><script src="home.js?v=showcase"></script><script src="selection-data.js"></script><script src="sections.js?v=topics-1"></script><script src="lower.js"></script><script src="entrances.js?v=5"></script><script type="module" src="kit.js"></script><script type="module" src="vial.js?v=sharp-1"></script></body></html>
