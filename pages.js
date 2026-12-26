@@ -7,10 +7,8 @@
 
   const root = $('#pages'),
     home = $('#homepage'),
-    header = $('header'),
-    hero = $('.hero'),
     homeTitle = document.title
-  const { images, questions, info, artwork } = storeData
+  const { questions, info, artwork } = storeData
   const forms = [
     'Флакон',
     'Картридж, 1 камера, раствор',
@@ -78,12 +76,13 @@
     const alt = master ? [x.name, x.form, x.pack].filter(Boolean).join(' · ') : x.form
     const sample = x.form === forms[3] ? 'dual-mint' : x.form === forms[2] ? 'powder' : 'solution'
     const asset = vial ? (master || 'vial') : (cartridgePhotos[master] || sample)
-    const src = 'catalogue/' + asset + '.webp'
+    const shot = shots.has(x.sku)
+    const src = 'catalogue/' + (shot ? 'ref-'+x.sku.split('(')[0] : asset) + '.webp'
     const img = `<img loading="lazy" decoding="async" alt="${esc(alt)}" src="${src}">`
-    const content = catalog && !vial
-      ? `<div class="vp-tilt" style="--turn:${straighten[asset]}deg;--shot:url('${src}')">${img}</div>`
+    const content = catalog && (!vial || shot)
+      ? `<div class="vp-tilt" style="--turn:${shots.get(x.sku) ?? straighten[asset]}deg;--shot:url('${src}')">${img}</div>`
       : img
-    return `<div class="vp-photo${vial ? '' : ' vp-cartridge'}" style="--tint:${color}">${content}</div>`
+    return `<div class="vp-photo${shot ? ' vp-shot' : vial ? '' : ' vp-cartridge'}" style="--tint:${color}">${content}</div>`
   }
   let params, route, id
   function goto(path) {
@@ -127,16 +126,24 @@
     goto(path)
     return true
   }
+  let payObserver
   function render() {
+    payObserver?.disconnect()
+    root.classList.remove("pay-in-view")
     if (dialog.open) dialog.close()
     const [path, query] = location.hash.slice(2).split('?')
     ;[route, id] = path.split('/')
     params = new URLSearchParams(query)
     const inside = location.hash.startsWith('#/')
+    document.body.dataset.view = inside ? route : ''
+    const current = route === 'product' ? 'catalog' : route
+    siteHeader.querySelectorAll('nav button').forEach(button => {
+      if (inside && button.dataset.go === current) button.setAttribute('aria-current', 'page')
+      else button.removeAttribute('aria-current')
+    })
     home.hidden = inside
     root.hidden = !inside
     if (!inside) {
-      hero.prepend(header)
       root.replaceChildren()
       document.title = homeTitle
       const anchor = document.getElementById(location.hash.slice(1))
@@ -144,7 +151,6 @@
       else scrollTo({ top: 0, behavior: 'instant' })
       return
     }
-    document.body.prepend(header)
     root.replaceChildren()
     if (Object.hasOwn(pages, route)) pages[route]()
     else missing()
@@ -175,8 +181,6 @@
     render()
   })
   window.addEventListener('bagchange', () => {
-    root.querySelectorAll('[data-add]').forEach(syncAdd)
-    root.querySelectorAll('[data-increment]').forEach(syncCount)
     if (route === 'checkout') {
       const f = root.querySelector('form')
       const values = f ? [...f.elements].map((el) => el.value) : []
@@ -188,265 +192,181 @@
         })
     }
   })
-  function syncCount(button) {
-    const count = bag.get(button.dataset.increment) || 0
-    button.dataset.count = count || ''
-    button.setAttribute('aria-description', 'В корзине ' + count + ' шт.')
-  }
-  function syncAdd(b) {
-    b.textContent = bag.has(b.dataset.add) ? 'В корзине' : 'В корзину'
-  }
-  function buy(x) {
-    return priced(x)
-      ? '<button class="vp-btn" data-add="' +
-          x.id +
-          '">' +
-          (bag.has(x.id) ? 'В корзине' : 'В корзину') +
-          '</button>'
-      : link('contact?sku=' + inquiry(x), 'Уточнить цену')
-  }
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-add]')
-    if (!b) return
-    const k = b.dataset.add
-    if (!bag.has(k)) {
-      bag.set(k, 1)
-      syncBag()
-    }
-    openScreen('cart')
-  })
+  // v11 photography is specific to the pictured SKU and pack.
+  const shots = new Map(Object.entries({
+    '5AM':15, CU50:-7, BC10:5, ADA5:-13, DS2:22, AR50:-20, GND2:-3,
+    BB10:-15, 'C1P-ET10':-18.5, 'C1-10AM':15, 'KLOW80(BBKG80)':9,
+    AE1:-20, 'C2-BC10':8, 'C2-10AM':-8
+  }))
+  const featuredCodes = [...shots.keys()]
+  const directions = [0,1,2,4,5,3,6]
+  const shortNames = ['Снижение веса','Кожа','Энергия','Сон','Сила','Память','Влечение']
+  const colors = ['#5b978c','#cc8890','#c9924a','#9082bb','#784f69','#557da6','#ae4b68']
+  const labIcon = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8M10 2v7L3 20q-1 2 2 2h14q3 0 2-2L14 9V2M7 14h10"/></svg>'
   const selected = new Map()
-  // Keep filters and pagination in the URL, with local choices per product and form.
+  const groupKey = x => x.name + '|' + x.form
+  const rank = x => {
+    const index = featuredCodes.indexOf(x.sku)
+    return index < 0 ? (priced(x) ? 20 : 30) : index
+  }
+  const defaultOption = row => row.find(x => x.id === selected.get(groupKey(x)))
+    || row.find(x=>shots.has(x.sku)) || row.find(priced) || row[0]
+  const bonus = x => priced(x)
+    ? '<span class="shop-bonus" title="За первый заказ">+' + fmt(Math.round(priced(x)*.3)) + ' баллов</span>' : ''
+  const shortForm = x => x.form === forms[0] ? 'Флакон' : 'Картридж'
+  const unit = x => x.form === forms[0] ? 'флакон' : 'картридж'
+  const pack = x => x.pack ? packLabel(x) : code(x)
+  function purchase(container,x) {
+    if (priced(x)) orderControls(el(container,'div','buy'),x)
+    else container.insertAdjacentHTML('beforeend',link('contact?sku='+inquiry(x),'Уточнить цену','shop-inquiry'))
+  }
+  function positionCount(n){
+    const end = n%100>=11 && n%100<=14 ? 'ий' : n%10===1 ? 'ия' : [2,3,4].includes(n%10) ? 'ии' : 'ий'
+    return n + ' позиц' + end
+  }
   function catalog() {
-    const kits = params.has('kits'),
-      q = params.get('q') || '',
-      topic = params.get('topic') || ''
-    root.innerHTML =
-      crumb('Каталог') +
-      band(
-        kits ? 'Картриджи' : 'Каталог пептидов',
-        kits
-          ? 'Совместимость с ручкой уточните у специалиста.'
-          : 'Выберите направление или найдите товар по названию и артикулу.',
-        link('quiz', 'Персональный подбор ↗'),
-      ) +
-      '<div class="vp-scroll">' +
-      ['Все направления', ...topics.map((t) => t[0])]
-        .map(
-          (t, i) =>
-            '<button class="vp-chip" data-topic="' +
-            (i ? t : '') +
-            '" aria-pressed="' +
-            (i ? t === topic : !topic) +
-            '">' +
-            t +
-            '</button>',
-        )
-        .join('') +
-      '</div>' +
-      '<div class="vp-tools"><input id="vp-query" type="search" aria-label="Поиск товаров" placeholder="Название, артикул или фасовка" value="' +
-      esc(q) +
-      '"><button class="vp-btn soft" id="vp-filter" aria-controls="vp-filter-panel" aria-expanded="false">Фильтры</button><select id="vp-sort" aria-label="Сортировка"><option value="">По популярности</option><option value="az">По названию</option><option value="up">Сначала дешевле</option><option value="down">Сначала дороже</option></select></div><div id="vp-filter-panel" hidden></div><div id="vp-results"></div>'
-    const input = $('#vp-query'),
-      sort = $('#vp-sort')
-    sort.value = params.get('sort') || ''
-    function update(k, val) {
-      if (val) params.set(k, val)
+    const prices = variants.map(priced).filter(Boolean)
+    const low = Math.min(...prices), high = Math.max(...prices)
+    const types = params.has('kits') ? '123' : params.get('forms') || ''
+    const help = `<aside class="shop-help"><strong>Помочь с выбором?</strong>
+      <p>Ответьте на 4 вопроса, чтобы получить консультацию</p>${link('quiz','Пройти подбор')}</aside>`
+    root.innerHTML = crumb('Каталог продукции') + `
+      <div class="shop-heading"><h1>Каталог продукции</h1><span id="shop-total"></span>
+        <div class="shop-note">${labIcon}<span>Только для научных исследований.<br>Не для применения у человека.</span></div></div>
+      <section class="shop-layout">
+        <div class="shop-directions">${[-1,...directions].map(i=>`
+          <button data-dir="${i}" style="--dot:${colors[i]||'transparent'}">
+            <span>${shortNames[i]||'Все направления'}</span><b>${i===0?'Вес':shortNames[i]||'Все'}</b><em></em>
+          </button>`).join('')}</div>
+        <label class="shop-search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="8"/><path d="m16 16 6 6"/></svg>
+          <input id="vp-query" type="search" aria-label="Поиск товаров" placeholder="Название, артикул или фасовка" value="${esc(params.get('q'))}"></label>
+        <button id="vp-filter" aria-controls="vp-filter-panel" aria-expanded="false">Фильтры</button>
+        <select id="vp-sort" aria-label="Сортировка"><option value="">По популярности</option><option value="az">По названию</option><option value="up">Сначала дешевле</option><option value="down">Сначала дороже</option></select>
+        <aside class="shop-side" id="vp-filter-panel">
+          <div class="shop-filters"><strong>Фильтры</strong>
+            <details open><summary>Форма выпуска</summary>
+            ${['Флакон','Картридж'].map((name,i)=>`<label><input type="checkbox" value="${i?'123':'0'}" ${(i?/[123]/:/0/).test(types)?'checked':''}>${name}<span></span></label>`).join('')}
+            </details>
+            <details open><summary>Цена, ₽</summary>
+            <div class="shop-range">${['min','max'].map((k,i)=>`<label>${i?'До':'От'}<input type="number" min="0" name="${k}" aria-label="Цена ${i?'до':'от'}" value="${esc(params.get(k))}" placeholder="${i?high:low}"></label>`).join('')}</div>
+            <div class="shop-slider">${['min','max'].map((k,i)=>`<input type="range" min="${low}" max="${high}" aria-label="${i?'Верхняя':'Нижняя'} граница цены">`).join('')}</div>
+            </details>
+            <div class="shop-reset"><span></span><button>Сбросить</button></div>
+          </div>${help}
+        </aside>
+        <div id="vp-results"></div>
+      </section>`
+    const query=$('#vp-query'), sort=$('#vp-sort'), toggle=$('#vp-filter')
+    const checks=[...root.querySelectorAll('.shop-filters input[type=checkbox]')]
+    const boxes=[...root.querySelectorAll('.shop-range input')]
+    const sliders=[...root.querySelectorAll('.shop-slider input')]
+    const dirs=[...root.querySelectorAll('[data-dir]')]
+    sort.value=params.get('sort')||''
+    function update(k,val){
+      if(val!=='') params.set(k,val)
       else params.delete(k)
-      params.delete('page')
-      history.replaceState({}, '', '#/catalog?' + params)
+      if(k!=='page') params.delete('page')
+      history.replaceState({},'','#/catalog'+(params.size?'?'+params:''))
       list()
     }
-    input.oninput = () => update('q', input.value)
-    sort.onchange = () => update('sort', sort.value)
-    root.querySelectorAll('[data-topic]').forEach(
-      (b) =>
-        (b.onclick = () => {
-          root
-            .querySelectorAll('[data-topic]')
-            .forEach((n) => n.setAttribute('aria-pressed', String(n === b)))
-          update('topic', b.dataset.topic)
-        }),
-    )
-    function reset() {
-      for (const k of ['forms', 'kits', 'min', 'max', 'topic']) params.delete(k)
-      history.replaceState({}, '', '#/catalog?' + params)
-      catalog()
-    }
-    const toggle = $('#vp-filter')
-    const filters = $('#vp-filter-panel')
-    function collapse() {
-      filters.hidden = true
-      toggle.setAttribute('aria-expanded','false')
-      toggle.focus({preventScroll:true})
-    }
-    toggle.onclick = () => {
-      if (!filters.hidden) return collapse()
-      filters.hidden = false
-      toggle.setAttribute('aria-expanded','true')
-      filters.innerHTML =
-        '<form class="vp-form vp-filters"><fieldset><legend>Форма выпуска</legend>' +
-        forms
-          .map(
-            (s, i) =>
-              '<label><input type="checkbox" name="f" value="' +
-              i +
-              '" ' +
-              (params.has('kits')
-                ? i > 0
-                  ? 'checked'
-                  : ''
-                : params.get('forms')?.includes(i)
-                  ? 'checked'
-                  : '') +
-              '>' +
-              s +
-              '</label>',
-          )
-          .join('') +
-        '</fieldset><fieldset><legend>Цена, ₽</legend><div class="vp-row">' +
-        ['min', 'max']
-          .map(
-            (k, i) =>
-              '<input type="number" min="0" name="' +
-              k +
-              '" aria-label="' + (i ? 'Цена до' : 'Цена от') + '" placeholder="' +
-              (i ? 'До' : 'От') +
-              '" value="' +
-              esc(params.get(k)) +
-              '">',
-          )
-          .join('') +
-        '</div></fieldset><div class="vp-filter-actions"><button class="vp-btn">Применить</button><button type="reset">Сбросить фильтры</button></div></form>'
-      const f = filters.firstChild
-      f.onreset = () => {
-        collapse()
-        reset()
+    query.oninput=()=>update('q',query.value)
+    sort.onchange=()=>update('sort',sort.value)
+    toggle.onclick=()=>toggle.setAttribute('aria-expanded',toggle.getAttribute('aria-expanded')!=='true')
+    $('.shop-reset button').onclick=()=>goto('catalog')
+    checks.forEach(c=>c.onchange=()=>{
+      params.delete('kits')
+      update('forms',checks.filter(b=>b.checked).map(b=>b.value).join(''))
+    })
+    dirs.forEach(b=>b.onclick=()=>update('topic',topics[b.dataset.dir]?.[0]||''))
+    boxes.forEach((box,i)=>{
+      box.oninput=()=>update(box.name,box.value)
+      sliders[i].oninput=()=>{
+        box.value=i ? Math.max(+sliders[i].value,+sliders[0].value) : Math.min(+sliders[i].value,+sliders[1].value)
+        box.oninput()
       }
-      f.onsubmit = (e) => {
-        e.preventDefault()
-        const d = new FormData(f)
-        if (d.get('max') && +d.get('min') > +d.get('max')) {
-          f.elements.max.setCustomValidity('Проверьте диапазон цен')
-          f.reportValidity()
-          return
-        }
-        params.delete('kits')
-        for (const k of ['min', 'max'])
-          if (d.get(k)) params.set(k, d.get(k))
-          else params.delete(k)
-        update('forms', d.getAll('f').join(''))
-        collapse()
-        if (kits) catalog()
-        $('#vp-filter').focus({preventScroll:true})
+    })
+    function list(){
+      const topic=params.get('topic'), min=boxes[0].value, max=boxes[1].value
+      const filter=params.has('kits')?'123':params.get('forms')
+      sliders.forEach((s,i)=>s.value=boxes[i].value || (i?high:low))
+      const [a,b]=sliders.map(s=>100*(s.value-low)/(high-low))
+      $('.shop-slider').style.background=`linear-gradient(to right,#ddd ${a}%,#333 ${a}% ${b}%,#ddd ${b}%)`
+      const groups=new Map()
+      for(const x of matches(query.value)){
+        if((min && !(priced(x)>=+min)) || (max && !(priced(x)<=+max))) continue
+        const key=groupKey(x)
+        if(!groups.has(key)) groups.set(key,[])
+        groups.get(key).push(x)
       }
-      f.oninput = () => f.elements.max.setCustomValidity('')
-      f.onkeydown = e => { if(e.key === 'Escape') collapse() }
-    }
-    function list() {
-      const key = params.get('topic'),
-        min = params.get('min'),
-        max = params.get('max'),
-        types = params.get('forms')
-      const groups = new Map()
-      const activeFilters = [
-        ...forms.filter((f, i) => types?.includes(i)),
-        min ? 'от ' + min + ' ₽' : '',
-        max ? 'до ' + max + ' ₽' : '',
-      ].filter(Boolean)
-      $('#vp-filter').textContent =
-        'Фильтры' + (activeFilters.length ? ' · ' + activeFilters.length : '')
-      for (const x of matches(input.value)) {
-        if (
-          (key && !linesById[x.id]?.includes(key)) ||
-          (params.has('kits') && x.form === 'Флакон') ||
-          (types && !types.includes(forms.indexOf(x.form))) ||
-          (min && !(priced(x) >= +min)) ||
-          (max && !(priced(x) <= +max))
-        )
-          continue
-        const group = x.name + ' ' + x.form
-        if (!groups.has(group)) groups.set(group, [])
-        groups.get(group).push(x)
-      }
-      const representative = (row) =>
-        row.find((x) => x.id === selected.get(row[0].name + row[0].form)) || row.find(priced) || row.find(x => artwork[x.id]) || row[0]
-      const rows = [...groups.values()].sort((a, b) => {
-        const x = representative(a),
-          y = representative(b)
-        if (sort.value === 'az') return x.name.localeCompare(y.name)
-        if (sort.value)
-          return !priced(x) || !priced(y)
-            ? !!priced(y) - !!priced(x)
-            : (priced(x) - priced(y)) * (sort.value === 'up' ? 1 : -1)
-        return (
-          Number(images.includes(y.sku)) - Number(images.includes(x.sku)) || !!priced(y) - !!priced(x) || !!artwork[y.id] - !!artwork[x.id]
-        )
+      const all=[...groups.values()]
+      const hasTopic=(row,t)=>!t||row.some(x=>linesById[x.id]?.includes(t))
+      const visible=all.filter(row=>!filter||filter.includes(forms.indexOf(row[0].form)))
+      dirs.forEach(d=>{
+        const t=topics[d.dataset.dir]?.[0]
+        d.setAttribute('aria-pressed',String((topic||'')===(t||'')))
+        d.querySelector('em').textContent=visible.filter(row=>hasTopic(row,t)).length
       })
-      const productCount = new Set(rows.map(row => row[0].name)).size
-      const variantCount = rows.reduce((count,row) => count + row.length, 0)
-      const results = $('#vp-results')
-      results.innerHTML =
-        (activeFilters.length ? '<p>' + esc(activeFilters.join(' · ')) + '</p>' : '') +
-        '<div class="vp-between"><span>Товаров · ' +
-        productCount + ' &nbsp; Вариантов · ' + variantCount +
-        '</span>' +
-        (key || types || min || max || params.has('kits')
-          ? '<button id="vp-reset">Сбросить фильтры ×</button>'
-          : '') +
-        '</div>' +
-        '<div class="vp-grid"></div>'
-      if ($('#vp-reset')) $('#vp-reset').onclick = reset
-      if (!rows.length)
-        results.innerHTML +=
-          '<h2>Совпадений нет</h2><p>Проверьте запрос или откройте весь каталог.</p>' +
-          btn('catalog', 'Все товары')
-      const grid = $('.vp-grid')
-      rows.forEach((row) => {
-        const card = el(grid, 'article', 'vp-card')
-        function draw(x) {
-          card.innerHTML =
-            link('product/' + x.id, picture(x, true) + '<h3>' + esc(x.name) + '</h3>', 'vp-open') +
-            '<small>' +
-            x.form +
-            '</small><div class="vp-row">' +
-            row
-              .map(
-                (t) =>
-                  '<button class="vp-chip" aria-pressed="' +
-                  (x === t) +
-                  '">' +
-                  packLabel(t) +
-                  '</button>',
-              )
-              .join('') +
-            '</div><div class="vp-between"><strong>' +
-            price(x) +
-            '</strong>' +
-            (priced(x)
-              ? `<button class="vp-round" data-increment="${x.id}" aria-label="Добавить в корзину ${esc(x.name)} · ${packLabel(x)}">+</button>`
-              : link('contact?sku=' + inquiry(x), 'Уточнить цену ↗', 'vp-link')) +
-            '</div>'
-          card.querySelectorAll('.vp-chip').forEach(
-            (b, i) =>
-              (b.onclick = () => {
-                selected.set(x.name + x.form, row[i].id)
-                draw(row[i])
-              }),
-          )
-          const plus = card.querySelector('.vp-round')
-          if (plus) {
-            syncCount(plus)
-            plus.onclick = () => {
-              bag.set(x.id, (bag.get(x.id) || 0) + 1)
-              syncBag()
-            }
-          }
-        }
-        draw(representative(row))
+      checks.forEach(c=>c.nextElementSibling.textContent=all.filter(row=>hasTopic(row,topic)&&c.value.includes(forms.indexOf(row[0].form))).length)
+      const rows=visible.filter(row=>hasTopic(row,topic)).sort((l,r)=>{
+        const x=defaultOption(l), y=defaultOption(r)
+        if(sort.value==='az')return x.name.localeCompare(y.name)
+        if(sort.value)return (!!priced(y)-!!priced(x)) || ((priced(x)||0)-(priced(y)||0))*(sort.value==='up'?1:-1)
+        return Math.min(...l.map(rank))-Math.min(...r.map(rank))
       })
+      $('#shop-total').textContent=$('.shop-reset span').textContent=positionCount(rows.length)
+      toggle.textContent='Фильтры'+(filter||min||max?' •':'')
+      const results=$('#vp-results')
+      results.replaceChildren()
+      if(!rows.length){
+        results.innerHTML='<h2>Совпадений нет</h2>'+link('catalog','Сбросить фильтры')
+        return
+      }
+      const grid=el(results,'div','shop-grid')
+      const pages=Math.ceil(rows.length/12), page=Math.max(1,Math.min(pages,parseInt(params.get('page'),10)||1))
+      rows.slice((page-1)*12,page*12).forEach(row=>catalogCard(grid,row,topic))
+      if(pages>1){
+        const nav=el(results,'div','shop-pages')
+        for(let i=1;i<=pages;i++){
+          const button=action(nav,'',String(i),()=>{update('page',i);$('#vp-results').scrollIntoView()})
+          if(i===page)button.setAttribute('aria-current','page')
+        }
+      }
     }
     list()
+  }
+  function catalogCard(grid,row,topic){
+    const card=el(grid,'article','shop-card')
+    function draw(x){
+      const label=topic||linesById[x.id]?.[0]
+      const i=topics.findIndex(t=>t[0]===label)
+      const badge=i<0?'':`<span class="shop-tag" style="--dot:${colors[i]}"><span>${esc(label)}</span><b>${i===0?'Вес':shortNames[i]}</b></span>`
+      const separateForm=row.some(y=>pack(y).length>9)
+      const mobileLabel=separateForm ? x.form : x.form.slice(10)
+      const choices=row.map(y=>`<button aria-pressed="${x===y}">${pack(y)}</button>`).join('')
+      card.innerHTML=`
+        <a class="vp-open" href="#/product/${x.id}">${picture(x,true)}${badge}<h3>${esc(x.name)}</h3></a>
+        <button class="shop-info" aria-label="О веществе ${esc(x.name)}">i</button>
+        <div class="shop-options">
+          <small>${esc(x.form)}</small>${mobileLabel?`<span class="shop-type">${esc(mobileLabel)}</span>`:""}<div class="shop-choices">${choices}</div>
+          <select aria-label="Фасовка ${esc(x.name)}">${row.map(y=>`<option value="${y.id}" ${x===y?'selected':''}>${separateForm?'':shortForm(y)+' · '}${pack(y)}</option>`).join('')}</select>
+        </div>
+        <div class="shop-price">${priced(x)?'<strong>'+price(x)+'</strong>'+bonus(x):''}</div>`
+      purchase(card,x)
+      card.querySelector('.shop-info').onclick=()=>{
+        title.textContent=x.name
+        panel.replaceChildren()
+        el(panel,'p','',info[x.name].about)
+        action(panel,'pill','Подробнее',()=>openScreen(x.id))
+        dialog.showModal()
+      }
+      function choose(y){
+        selected.set(groupKey(x),y.id)
+        draw(y)
+      }
+      card.querySelectorAll('.shop-choices button').forEach((b,j)=>b.onclick=()=>choose(row[j]))
+      card.querySelector('select').onchange=e=>choose(v(e.target.value))
+    }
+    draw(defaultOption(row))
   }
 
   function materialPanel(details, form, x) {
@@ -536,6 +456,7 @@
       const sections = [
         ['Описание', '<h2>О веществе</h2><p>' + esc(details.about) + '</p>' + note],
         ['Состав и хранение', materialPanel(details, form, x)],
+        ['Характеристики', `<dl class="detail-attributes"><dt>Наименование</dt><dd>${esc(x.name)}</dd><dt>Форма выпуска</dt><dd>${esc(x.form)}</dd><dt>Фасовка</dt><dd>${pack(x)}</dd><dt>Артикул</dt><dd>${code(x)}</dd></dl>`],
         ['Паспорт серии',
           (x ? '<p>' + selection + ' · Артикул ' + code(x) + '</p>' +
             '<p>Сверьте номер серии на упаковке с номером партии в паспорте.</p>' +
@@ -548,7 +469,7 @@
           link('delivery', 'Условия доставки и оплаты ↗', 'vp-link')],
       ]
       const tabs = sections.map(([title], i) =>
-        `<button type="button" role="tab" id="vp-tab-${i}" aria-controls="vp-panel-${i}" aria-selected="${i === activeTab}" tabindex="${i === activeTab ? 0 : -1}">${title}</button>`
+        `<button type="button" ${title==="Паспорт серии"?"data-passport":""} role="tab" id="vp-tab-${i}" aria-controls="vp-panel-${i}" aria-selected="${i === activeTab}" tabindex="${i === activeTab ? 0 : -1}">${title}</button>`
       ).join('')
       const panels = sections.map(([, body], i) =>
         `<div role="tabpanel" id="vp-panel-${i}" aria-labelledby="vp-tab-${i}" tabindex="0" ${i === activeTab ? '' : 'hidden'}>${body}</div>`
@@ -581,93 +502,95 @@
         }
       })
     }
-    function show(form, x) {
-      const options = pool.filter((y) => y.form === form)
-      if (x) {
-        history.replaceState(history.state, '', '#/product/' + x.id)
-        selected.set(x.name + form, x.id)
-      }
-      const back = history.state?.catalog
-        ? ' <button id="vp-back">Каталог</button> / '
-        : link('catalog', 'Каталог', '') + ' / '
-      root.innerHTML =
-        crumb(first.name, back) +
-        '<section class="vp-split"><div class="vp-still">' +
-        (x ? picture(x) : '<div class="vp-photo">Выберите фасовку</div>') +
-        '</div><div class="vp-spec"><h1>' +
-        esc(first.name) +
-        '</h1>' +
-        note +
-        '<h3>Форма выпуска</h3><div class="vp-row">' +
-        forms
-          .filter((f) => pool.some((y) => y.form === f))
-          .map(
-            (f) =>
-              '<button class="vp-chip" data-form="' +
-              f +
-              '" aria-pressed="' +
-              (form === f) +
-              '">' +
-              f +
-              '</button>',
-          )
-          .join('') +
-        '</div><h3>Фасовка</h3><div class="vp-row">' +
-        options
-          .map(
-            (y) =>
-              '<button class="vp-chip" data-pack="' +
-              y.id +
-              '" aria-pressed="' +
-              (x === y) +
-              '">' +
-              packLabel(y) +
-              '</button>',
-          )
-          .join('') +
-        '</div>' +
-        (x
-          ? '<div class="vp-pay">' +
-            (priced(x)
-              ? '<div><strong>' + price(x) + '</strong><small>До ' +
-                fmt(Math.round(0.3 * priced(x))) + ' баллов</small></div>'
-              : '') +
-            buy(x) +
-            '</div><div class="vp-meta"><span>Артикул · ' + code(x) + '</span>' +
-            link('docs?q=' + encodeURIComponent(x.id), 'Паспорт партии ↗', 'vp-link') +
-            '</div>'
-          : '<p>Для этой формы выберите другую фасовку.</p>') +
-        '</div></section>' +
-        renderInfo(form, x)
+    const groups=forms.map(f=>pool.filter(y=>y.form===f)).filter(row=>row.length)
+    const cartridges=groups.filter(items=>items[0].form!==forms[0])
+    const formOptions=[groups.find(items=>items[0].form===forms[0]),cartridges.flat()].filter(items=>items?.length)
+    const typeLabels=['','1 камера · раствор','1 камера · лиофилизат','2 камеры']
+    function show(x) {
+      const row=groups.find(items=>items.includes(x))
+      const form=x.form
+      history.replaceState(history.state,'','#/product/'+x.id)
+      selected.set(groupKey(x),x.id)
+      const back=label=>history.state?.catalog ? `<button data-back>${label}</button>` : link('catalog',label,'')
+      const goBack='<div class="detail-back">'+back('←　Вернуться в каталог')+'</div>'
+      const passport=`<button class="detail-pass">${searchReports(x.id).length?'Лабораторные отчёты':'Проверить паспорт партии'} ↗</button>`
+      const chosen=esc(form)+' · '+pack(x)
+      const amount=priced(x)?'<strong>'+price(x)+'</strong>'+bonus(x):''
+      root.innerHTML=crumb(first.name,back('Каталог продукции')+' › ')+`
+      <section class="detail-grid">
+        <div class="detail-gallery">
+          <div class="detail-image">${picture(x)}</div>
+          ${groups.length>1?`<div class="detail-thumbs">${groups.map(items=>{
+            const y=items.find(a=>a.pack===x.pack)||defaultOption(items)
+            return `<button data-pick="${y.id}" aria-pressed="${items===row}" aria-label="${esc(y.form)}">${picture(y)}</button>`
+          }).join('')}</div>`:''}
+        </div>
+        ${goBack}
+        <div class="detail-config">
+          <h1>${esc(first.name)}</h1>
+          <div class="shop-note">${labIcon}Только для научных исследований.</div>
+          <h3>Форма выпуска</h3>
+          <div class="detail-choice">${formOptions.map(items=>{
+            const y=items.includes(x)?x:items.find(a=>a.pack===x.pack && priced(a)) || items.find(a=>a.pack===x.pack) || defaultOption(items)
+            return `<button data-form="${shortForm(y)}" data-pick="${y.id}" aria-pressed="${items.includes(x)}">${shortForm(y)}</button>`
+          }).join('')}</div>
+          ${form!==forms[0] && cartridges.length>1?`<h3>Тип картриджа</h3><div class="detail-choice">${cartridges.map(items=>{
+            const y=items.find(a=>a.pack===x.pack)||defaultOption(items)
+            return `<button data-type data-pick="${y.id}" aria-pressed="${items===row}">${typeLabels[forms.indexOf(y.form)]}</button>`
+          }).join('')}</div>`:''}
+          <h3>В одном ${unit(x)}е</h3>
+          <div class="detail-choice detail-sizes">${row.map(y=>`
+            <button data-pack="${y.id}" data-pick="${y.id}" aria-pressed="${y===x}">${pack(y)}${priced(y)?'<span>'+price(y)+'</span>':''}</button>`).join('')}</div>
+          <dl><dt>Артикул</dt><dd>${code(x)}</dd><dt>В упаковке</dt><dd>1 ${unit(x)}${x.pack?' · '+esc(x.pack):''}</dd></dl>
+          ${passport}
+        </div>
+        <aside class="detail-pay">
+          ${amount}
+          <div class="detail-summary">Ваш выбор<small>${chosen}</small>${passport}</div>
+          ${x.name!=='BAC Water' ? '<a class="detail-water" href="#/catalog?q=BAC%20Water">BAC Water <span>Выбрать отдельно ↗</span></a>':''}
+          <div class="detail-buy"></div>
+          ${priced(x)?'<small>Цена за 1 '+unit(x)+'</small>':''}
+        </aside>
+      </section>
+      ${renderInfo(form,x)}
+      <aside class="detail-fixed"><div>${amount}</div><small>${chosen}</small><div class="detail-buy"></div></aside>`
       bindTabs()
-      if ($('#vp-back')) $('#vp-back').onclick = () => history.back()
-      root.querySelectorAll('[data-form]').forEach(
-        (b) =>
-          (b.onclick = () =>
-            show(
-              b.dataset.form,
-              pool.find((y) => y.form === b.dataset.form && y.pack === (x || first).pack),
-            )),
-      )
-      root
-        .querySelectorAll('[data-pack]')
-        .forEach((b) => (b.onclick = () => show(form, v(b.dataset.pack))))
+      root.querySelectorAll('.detail-buy').forEach(node=>purchase(node,x))
+      root.querySelectorAll('[data-back]').forEach(b=>b.onclick=()=>history.back())
+      root.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{
+        const attribute=['data-pack','data-form','data-type','data-pick'].find(name=>b.hasAttribute(name))
+        show(v(b.dataset.pick))
+        root.querySelector('['+attribute+'][aria-pressed=true]')?.focus({preventScroll:true})
+      })
+      root.querySelectorAll('.detail-pass').forEach(b=>b.onclick=()=>{
+        const tab=root.querySelector('[data-passport]')
+        tab.click()
+        tab.scrollIntoView({block:'center'})
+        tab.focus({preventScroll:true})
+      })
+      payObserver?.disconnect()
+      payObserver=new IntersectionObserver(([entry])=>{
+        if(entry.target.isConnected) root.classList.toggle('pay-in-view',entry.isIntersecting)
+      })
+      payObserver.observe(root.querySelector('.detail-pay .detail-buy'))
     }
-    show(first.form, first)
+    show(first)
   }
+
   function docs() {
     const q = params.get('q') || ''
     root.innerHTML =
       crumb('Документы') +
-      band(
-        'Документы',
-        'Найдите лабораторный отчёт по названию образца или номеру партии. Номер партии указан на упаковке рядом с LOT.',
-        '',
-        'report.jpg',
-      ) +
-      '<form class="vp-form vp-find"><input type="search" aria-label="Поиск документов" placeholder="Товар, артикул, номер партии или отчёта" value="' +
-      esc(q) +
-      '"><button class="vp-btn">Найти</button></form><section id="vp-found"></section>'
+      `<section class="feature-panel feature-docs">
+        <div>
+          <h1>Документы<sup>${storeData.reports.length}</sup></h1>
+          <p>Найдите лабораторный отчёт по названию образца или номеру партии. Номер указан на упаковке рядом с&nbsp;LOT.</p>
+          <form class="vp-find"><input type="search" aria-label="Поиск документов" placeholder="Товар или номер партии" value="${esc(q)}"><button class="feature-action">Найти</button></form>
+        </div>
+        <div class="report-fan">
+          ${storeData.reports.slice(0,3).map(r=>`<a href="reports/${encodeURIComponent(r.file)}" target="_blank" rel="noopener" aria-label="Открыть отчёт ${esc(r.number)} · ${esc(r.sample)}"><img src="reports/${encodeURIComponent(r.file)}" alt=""></a>`).join('')}
+        </div>
+      </section><section id="vp-found"></section>`
     const f = $('.vp-find'),
       out = $('#vp-found')
     function find() {
@@ -1103,12 +1026,14 @@
     if (!id) {
       root.innerHTML =
         crumb('Подбор') +
-        band(
-          'Персональная подборка',
-          'Ответьте на четыре вопроса. Специалист сможет проверить наличие и уточнить цены с учётом ваших пожеланий.',
-          btn('directions', 'Начать подбор ↗'),
-          'VELUM-Portrait-B-v02.png',
-        )
+        `<section class="feature-panel feature-quiz">
+          <div>
+            <h1>Персональная <span>подборка<svg aria-hidden="true" viewBox="0 0 310 24"><path d="M3 20Q125 -6 305 10Q230 8 173 18"/></svg></span></h1>
+            <p>Ответьте на четыре вопроса, чтобы специалист мог подобрать товары и уточнить цены.</p>
+            ${btn('directions', 'Начать подбор', 'feature-action')}
+          </div>
+          <img src="VELUM-Portrait-B-v02.png" alt="">
+        </section>`
       return
     }
     if ((id !== '1' && answers.goal === undefined) || (id === 'finish' && !answers.priority?.length))

@@ -25,7 +25,6 @@
 .size,.more{border:1px solid #dedede;border-radius:999px;padding:7px 9px;white-space:nowrap;font:400 15px/20px M}
 .size[aria-pressed=true],.row[aria-pressed=true]{background:#2f2f2f;color:white;font-weight:700}
 .size[aria-pressed=true],.packs .row[aria-pressed=true]{display:flex;align-items:center;gap:5px}
-.size[aria-pressed=true]::before,.packs .row[aria-pressed=true]::before{content:"";flex:0 0 14px;height:14px;background:url(check.svg) center/contain no-repeat}
 .packs .row[aria-pressed=true]{padding-inline:12px;border-radius:12px;gap:8px}
 .cost{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:auto;font:500 24px/30px M}
 .points,.pending{font:500 14px/20px M}

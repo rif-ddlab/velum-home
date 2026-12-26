@@ -52,7 +52,7 @@ function showProduct(position){
  card.querySelector('img').src='vials/'+x.sku+'.webp'
  card.querySelector('strong').textContent=x.name
  card.querySelector('.pack').textContent=x.form+' · '+x.pack
- for(const button of card.querySelectorAll('.product,.plus'))button.dataset.go=x.id
+ card.querySelector('.product').dataset.go=x.id
  Array.from(slides.children).forEach((el,i)=>el.setAttribute('aria-pressed',String(i===position)))
  const fill=slides.children[position].firstElementChild
  slideTimer=fill.animate([{transform:'scaleX(0)'},{transform:'scaleX(1)'}],{duration:5000,fill:'forwards'})

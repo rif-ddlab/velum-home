@@ -1,0 +1,126 @@
+html { scroll-padding-top: 92px; }
+.velum-home body > header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  margin-block: 0;
+}
+.search-toggle { display: none; }
+.velum-home header .bar {
+  position: relative;
+  margin-inline: auto;
+  max-width: 1280px;
+  isolation: isolate;
+}
+header .bar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 9px 0;
+  border-radius: 999px;
+  pointer-events: none;
+  opacity: 0;
+  background: rgba(255,255,255,.92);
+  backdrop-filter: blur(22px) saturate(145%);
+  -webkit-backdrop-filter: blur(22px) saturate(145%);
+  box-shadow: inset 0 0 0 1px #fff, 0 0 0 1px #2922210d, 0 6px 26px #251d2317;
+}
+.velum-home header.pinned .bar {
+  max-width: 1200px;
+  padding-inline: 25px 12px;
+  gap: clamp(8px,1vw,16px);
+}
+@media (min-width: 740px) {
+  .velum-home header.pinned .bar {
+    justify-content: flex-start;
+    gap: clamp(8px, 1vw, 12px);
+  }
+  header.pinned .brand { margin-right: clamp(0px, 6vw - 58px, 22px); }
+  header.pinned #search, body[data-view=catalog] header.pinned .contact { margin-left: auto; }
+}
+header.pinned .bar::before { opacity: 1; }
+.velum-home header.pinned .brand img { width: 104px; bottom: 1px; }
+header.pinned nav { flex: 0 1 auto; gap: clamp(8px,1.3vw,20px); }
+header.pinned nav button { font-size: 15px; padding-block: 10px; white-space: nowrap; }
+.velum-home header.pinned #search {
+  background: #eceae980;
+  height: 42px;
+  border-radius: 24px;
+  max-width: 252px;
+  padding-inline: 14px;
+  gap: 8px;
+  font-size: 14px;
+}
+header.pinned #search svg { flex: none; width: 18px; }
+.velum-home body header.pinned .bar .contact {
+  min-height: 42px;
+  border: none;
+  padding: 8px 20px;
+  font-size: 15px;
+}
+.velum-home header.pinned .bar :is(.vp-user,.cart) {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+header.pinned .bar .cart::before { content: none; }
+.velum-home header.pinned .bar .cart { background: #dceee8; color: #244638; }
+.velum-home header.pinned .bar :is(.vp-user,.cart):hover { background: #eddfe6; color: #753f5b; }
+header.pinned .bar .cart[data-count]:not([data-count=""]):after { top: -3px; right: -3px; }
+.velum-home body[data-view=catalog] header.pinned nav { justify-content: center; gap: 2vw; }
+.velum-home body[data-view] header.pinned nav button[aria-current] {
+  color: #86536c;
+  text-decoration: none;
+  position: relative;
+}
+header.pinned nav button[aria-current]::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 25%;
+  width: 50%;
+  height: 2px;
+  background: currentColor;
+  border-radius: 2px;
+}
+.faq-nav { top: 92px; }
+@media(max-width: 1079px) {
+  .velum-home header.pinned .brand img { width: 88px; }
+  header.pinned nav button { font-size: 14px; }
+  .velum-home body header.pinned .bar .contact { padding-inline: 14px; font-size: 14px; }
+}
+@media(max-width: 739px) {
+  html { scroll-padding-top: 76px; }
+  .faq-nav { top: 64px; }
+  .velum-home header .bar #search { left: 0; right: 0; }
+  .velum-home header.pinned .bar { padding-inline: 16px 6px; gap: 1px; }
+  header .bar::before { inset: 6px -6px; }
+  .velum-home header.pinned .brand img { width: clamp(72px,22vw,90px); }
+  .velum-home body header.pinned .bar .contact { display: none; }
+  .velum-home header.pinned .bar :is(.menu,.vp-user,.cart,.search-toggle) {
+    width: clamp(36px,10vw,42px);
+    height: 40px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .search-toggle svg { width: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; }
+  header.pinned .search-toggle[aria-expanded=true] { background: #f5eef2; color: #86536c; }
+  .velum-home body header.pinned #search {
+    display: none;
+    max-width: none;
+    background: white;
+    height: 46px;
+    box-shadow: 0 4px 18px #241e2121;
+    font-size: 16px;
+  }
+  .velum-home body header.pinned .search-toggle[aria-expanded=true] + #search { display: flex; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  header .bar::before { transition: opacity .22s; }
+  .velum-home header .bar { transition: max-width .24s, padding .24s; }
+  header .brand img { transition: width .24s; }
+}

@@ -54,7 +54,7 @@
 #body .vp-bag small,
 .vp-form small {
   display: block;
-  color: #546450;
+  color: #606060;
   font-size: 14px;
   line-height: 1.5;
   margin: 6px 0;
@@ -64,7 +64,7 @@
   align-items: center;
   gap: 12px;
   padding: 24px 0;
-  color: #586554;
+  color: #606060;
   font-size: 14px;
 }
 .vp-band {
@@ -103,29 +103,9 @@
   background: var(--ink);
   color: white;
 }
-#pages a.vp-btn,
-#body a.vp-btn {
-  color: white;
-}
-#pages .vp-band .vp-btn,
-.vp-round,
-#pages .vp-btn:hover,
-#body .vp-btn:hover {
-  color: var(--ink);
-  background: var(--lime);
-}
-#pages .vp-band .vp-btn {
-  margin-top: 28px;
-}
-#pages .vp-band .vp-btn:hover,
-.vp-round:hover {
-  background: white;
-}
-#pages .soft,
-#body .soft {
-  background: #e5eadc;
-  color: var(--ink);
-}
+#pages .vp-band .vp-btn { margin-top: 28px; }
+.vp-round { color: var(--ink); background: var(--lime); }
+.vp-round:hover { background: white; }
 .vp-link,
 .vp-crumb a {
   font-weight: 500;
@@ -183,13 +163,13 @@
   color: var(--ink);
   padding: 10px 16px;
   background: transparent;
-  border: 1px solid #bec9bb;
+  border: 1px solid #cdcdcd;
   font-size: 15px;
   min-height: 42px;
 }
 .vp-chip:hover,
 .vp-option:hover {
-  background: #ecf0e2;
+  background: #f3efef;
 }
 .vp-chip[aria-pressed='true'] {
   background: var(--ink);
@@ -202,7 +182,7 @@
   padding: 13px 18px;
   font: 400 16px/1.4 M;
   color: var(--ink);
-  border: 1px solid #d5dacd;
+  border: 1px solid #dedede;
   border-radius: 24px;
   min-width: 0;
   width: 100%;
@@ -241,7 +221,7 @@
 .vp-box {
   border-radius: 28px;
   padding: clamp(20px, 2.4vw, 36px);
-  background: #ecefe5;
+  background: #f7f7f7;
   min-width: 0;
 }
 .vp-card {
@@ -341,7 +321,7 @@
   margin-top:16px;
   font-size:14px;
 }
-.vp-meta span {color:#586554}
+.vp-meta span {color:#606060}
 .vp-pay strong {display:block;line-height:1.15;letter-spacing:-.04em}
 #pages .vp-pay small {margin:3px 0 0;line-height:1.25}
 @media(min-width:740px){
@@ -357,7 +337,7 @@
   justify-content: space-between;
   align-items: center;
   gap: 10px;
-  background: #e8eddc;
+  background: #f6f3ef;
   padding: 14px 16px 14px 22px;
   border-radius: 22px;
   font-size: 25px;
@@ -436,7 +416,7 @@
 }
 .vp-option {
   padding: 15px 22px;
-  background: #eef0e7;
+  background: #f7f7f7;
   border-radius: 22px;
   text-align: left;
   width: 100%;
@@ -634,11 +614,11 @@
   inset: 0;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vp-open .vp-photo:not(.vp-cartridge) img,
+  .vp-open .vp-photo:not(.vp-cartridge,.vp-shot) img,
   .vp-open .vp-tilt {
     transition: transform 0.5s ease;
   }
-  .vp-open:hover .vp-photo:not(.vp-cartridge) img,
+  .vp-open:hover .vp-photo:not(.vp-cartridge,.vp-shot) img,
   .vp-open:hover .vp-tilt {
     transform: rotate(var(--turn, 0deg)) scale(1.05);
   }
@@ -677,7 +657,7 @@
   gap: 14px;
 }
 .vc-field, .vc-result {
-  background: #ecf0e5;
+  background: #f7f7f7;
   border-radius: 28px;
   padding: clamp(18px, 2vw, 32px);
   display: flex;
@@ -691,7 +671,7 @@
 }
 .vc-field label span {
   font-size: 15px;
-  color: #536946;
+  color: #606060;
 }
 .vc-value {position:relative}
 .vc-value span {position:absolute; right:18px; top:50%; transform:translateY(-50%); pointer-events:none}
@@ -700,7 +680,7 @@
 #pages .vc-field small {color:#963526;margin:0}
 #pages .vc-field small[hidden] {display:none}
 .vc-result {
-  background: radial-gradient(ellipse at 95% 0%, #667c48, #203b28 78%);
+  background: radial-gradient(ellipse at 95% 0%, #825f71, #2a2428 78%);
   color: white;
   justify-content: center;
 }
@@ -726,7 +706,7 @@
 #pages .vp-filters {
   margin-top:14px;
   padding:24px;
-  background:#ecefe5;
+  background:#f7f7f7;
   grid-template-columns: minmax(0, 1.8fr) minmax(240px, 1fr) auto;
   align-items:center;
   gap:24px;
@@ -790,7 +770,7 @@
 .vp-tabs {
   display: flex;
   gap: clamp(20px, 3vw, 48px);
-  border-bottom: 1px solid #c5cfbf;
+  border-bottom: 1px solid #d5d5d5;
 }
 .vp-tabs button {
   background: none;
@@ -800,12 +780,12 @@
   padding: 6px 0 16px;
   font: 520 17px/1.3 M;
   letter-spacing: -.025em;
-  color: #53654f;
+  color: #606060;
   cursor: pointer;
 }
 .vp-tabs button:hover,
 .vp-tabs button[aria-selected="true"] {
-  color: #1f3025;
+  color: #1c1c1c;
   border-color: currentColor;
 }
 .vp-about [role="tabpanel"] {
@@ -821,7 +801,7 @@
   .vp-tabs button {
     font-size: 15px;
     padding: 12px 0;
-    box-shadow: inset 0 -1px #c5cfbf;
+    box-shadow: inset 0 -1px #d5d5d5;
   }
 }
 
@@ -837,9 +817,9 @@
   flex-wrap: wrap;
   gap: 4px 16px;
   padding: 10px 0;
-  border-top: 1px solid #c5cfbf;
+  border-top: 1px solid #d5d5d5;
 }
-.vp-material dt { color: #53654f; }
+.vp-material dt { color: #606060; }
 .vp-material dd { margin: 0; font-weight: 520; }
 .vp-material .vp-link { display: inline-block; padding: 8px 0; }
 @media (max-width: 760px) {
@@ -879,7 +859,7 @@
 #pages #vp-choice > p {
   margin: 0 0 4px;
   font-size: 16px;
-  color: #53654f;
+  color: #606060;
 }
 .vp-quiz .vp-option {
   margin: 0;
@@ -989,7 +969,7 @@
   background: var(--ink) var(--vp-check) center / 15px 15px no-repeat;
 }
 #pages #vp-choice details {
-  border-bottom: 1px solid #d5dacd;
+  border-bottom: 1px solid #dedede;
 }
 #vp-choice summary::after {
   inset: 50% 16px auto auto;
@@ -1053,7 +1033,7 @@ html.pointer-focus :focus {
   width:fit-content;
   max-width:100%;
   margin-top:24px;
-  background:#e9ede2;
+  background:#efefef;
   border-radius:32px;
 }
 #pages .vc-modes a {
@@ -1090,7 +1070,7 @@ html.pointer-focus :focus {
   grid-template-columns: 24% minmax(0, 1fr);
   gap: 14px 6%;
   align-items: center;
-  background: #ecefe5;
+  background: #f7f7f7;
   padding: clamp(18px, 2vw, 30px);
   border-radius: 26px;
 }
@@ -1099,14 +1079,12 @@ html.pointer-focus :focus {
   grid-row: span 2;
   width: 100%;
   height: auto;
-  box-shadow: 0 6px 16px #1f302522;
+  box-shadow: 0 6px 16px #1c1c1c22;
 }
 #pages .vr-card h3 { margin: 6px 0 10px; }
 #pages .vr-card small { margin: 2px 0; }
 .vr-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .vr-actions .vp-btn { min-height: 44px; padding: 10px 18px; font-size: 15px; }
-#pages .vr-actions a.soft { color: #1f3025; background: transparent; border: 1px solid #aebca8; }
-#pages .vr-actions a.soft:hover { background: var(--lime); }
 #vp-found > .vp-link { display:inline-block; margin-bottom:18px; }
 #vp-found summary::after { left:auto; right:6px; }
 #vp-found summary { padding-right:32px; }
@@ -1140,23 +1118,23 @@ html.pointer-focus :focus {
   font:450 16px/1.35 M;cursor:not-allowed;
 }
 .member-google svg {display:block;flex:none;width:20px;height:20px;stroke:none}
-.member-divider {display:flex;align-items:center;gap:14px;color:#526250;font-size:14px;line-height:1}
+.member-divider {display:flex;align-items:center;gap:14px;color:#606060;font-size:14px;line-height:1}
 .member-divider::before,.member-divider::after {content:"";flex:1;height:1px;background:#cbd3c5}
 .member-name,.member-shipment {overflow-wrap:anywhere}
 .member-bonus {
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
   gap:24px;padding:clamp(22px,3vw,40px);margin:28px 0 42px;border-radius:28px;
-  color:#fff;background:linear-gradient(115deg,#203126,#405637);
+  color:#fff;background:linear-gradient(115deg,#242124,#67485b);
 }
 .member-bonus strong {display:block;font-size:clamp(32px,4vw,54px);color:var(--lime);font-weight:450;line-height:1.2}
 .member-orders {margin-top:20px}
 #pages .member-order {
   display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:12px;
-  background:#ecefe5;padding:20px 24px;border-radius:22px;margin-bottom:10px;text-decoration:none;
+  background:#f7f7f7;padding:20px 24px;border-radius:22px;margin-bottom:10px;text-decoration:none;
 }
 #pages .member-order:hover {background:#e2ead5}
 .member-status {justify-self:start;background:white;border-radius:30px;padding:8px 14px;font-size:15px}
-.member-order small,.member-shipment small {display:block;margin-top:5px;color:#526250}
+.member-order small,.member-shipment small {display:block;margin-top:5px;color:#606060}
 .member-shipment ol {list-style:none;padding:0;margin:28px 0 8px}
 .member-shipment li {position:relative;padding:0 0 22px 24px}
 .member-shipment li:before {content:'';position:absolute;left:0;top:7px;width:10px;height:10px;background:#819475;border-radius:50%}

@@ -1,34 +1,36 @@
 <!doctype html><html lang="ru" class="velum-home"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>VELUM — Пептиды, проверенные в лаборатории</title>
-<link rel="preload" as="image" href="VELUM-Portrait-B-v02.png" fetchpriority="high">
+<link rel="preload" as="image" href="Selection.png" fetchpriority="high">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="sections.css?v=topics-1">
 <link rel="stylesheet" href="variant.css?v=topics-2"><link rel="stylesheet" href="lower.css">
-<link rel="stylesheet" href="hero.css">
-<link rel="stylesheet" href="pages.css"><body id="top"><main id="homepage"><section class="hero">
-<header><div class="bar"><a class="brand" href="./" aria-label="VELUM — главная"><img src="velum.svg" width="128" alt="VELUM"></a>
-<nav><button data-go="catalog">Каталог</button><button data-go="quiz">Подбор</button><button data-go="calc">Калькулятор</button><button data-go="docs">Документы</button></nav>
+
+<link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="hero.css"><link rel="stylesheet" href="shop.css"><link rel="stylesheet" href="navigation.css"><link rel="stylesheet" href="buttons.css"><body id="top">
+<script>document.body.dataset.view = ""</script>
+<button class="welcome-bonus" data-go="bonus">За первый заказ — сразу 30% баллами</button><header><div class="bar"><a class="brand" href="./" aria-label="VELUM — главная"><img src="velum.svg" width="128" alt="VELUM"></a>
+<nav><button data-go="catalog">Каталог</button><button data-go="quiz">Подбор</button><button data-go="calc">Калькулятор</button><button data-go="docs">Документы</button><button class="catalog-nav" data-go="business">Опт</button><button class="catalog-nav" data-go="blog">Блог</button></nav>
+<button class="search-toggle" aria-label="Поиск по каталогу" aria-expanded="false" aria-controls="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg></button>
 <form id="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><input aria-label="Поиск по каталогу" placeholder="Поиск по каталогу" type="search" autocomplete="off"></form>
-<button class="pill contact" data-go="contact">Связаться</button><a class="vp-user" href="#/orders" aria-label="Личный кабинет" title="Личный кабинет"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c0-4 3.2-6 7.5-6s7.5 2 7.5 6"/></svg></a><button aria-label="Корзина" class="cart" aria-haspopup="dialog" data-go="cart"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M9.5 10V7.6a4.5 4.5 0 0 1 9 0V10" stroke-width="2.2"/><path fill="currentColor" stroke="none" d="M7.3 8h13.4a2.8 2.8 0 0 1 2.8 2.5l1 10.1a4 4 0 0 1-4 4.4h-13a4 4 0 0 1-4-4.4l1-10.1A2.8 2.8 0 0 1 7.3 8Z"/><path stroke="var(--bag-bg)" stroke-width="2" d="M10 13a4 4 0 0 0 8 0"/></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header>
+<button class="pill contact" data-go="contact">Связаться</button><a class="vp-user" href="#/orders" aria-label="Личный кабинет" title="Личный кабинет"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7.5" r="4"/><path d="M4.5 20c0-4 3.2-6 7.5-6s7.5 2 7.5 6"/></svg></a><button aria-label="Корзина" class="cart" aria-haspopup="dialog" data-go="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 3h3l3.2 13h12.3L22 6H5"/><g fill="currentColor" stroke="none"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></g></svg></button><button class="menu" aria-label="Меню" data-go="menu"><svg viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button></div></header><main id="homepage"><section class="hero">
 <div class="copy">
  <h1>Пептиды, проверенные <span>в&nbsp;лаборатории</span></h1>
  <p>Современная наука о&nbsp;стройности,<br> красоте и молодости</p>
  <div class="actions">
   <div class="showcase">
-   <span class="show-title">Каталог<br>пептидов</span>
+
    <aside class="sample" aria-label="Товары VELUM">
 <button class="product"><span class="vial-view"><img src="vials/BC10.webp" alt=""><canvas aria-hidden="true"></canvas></span><span aria-live="polite"><strong></strong><span class="pack"></span></span></button>
 <div class="slides" aria-label="Выбор товара"></div>
-<button class="plus" aria-label="Посмотреть вариант товара">+</button></aside>
-   <button class="pill" data-go="catalog">Открыть каталог</button>
+</aside>
+   <button class="hero-link" data-go="catalog">Открыть<br>каталог</button>
   </div>
-  <button class="pill outline" data-go="quiz"><span>Персональная<br>подборка</span><span>Начать подбор</span></button>
+  <button class="hero-link selection" data-go="quiz">Получить<br>персональную<br>подборку</button>
  </div>
 </div>
 </section>
 <section class="perks" aria-label="Преимущества">
-<button data-go="quality"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 5h14v4h-1v8l11 17q3 6-4 6H9q-7 0-4-6l11-17V9h-1a2 2 0 0 1 0-4Z"/><rect x="13" y="5" width="18" height="4" rx="2"/><path class="cut" d="M20 10h4v8l4 6q-3 2-7 0t-6 1l5-7Z"/><path class="mark" d="m17 32 3 3 7-7"/></svg><span>Проверка <span class="line">каждой партии</span><small>Образцы проходят<br> лабораторный анализ</small></span></button>
-<button data-go="bonus"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M18 5q4-5 8 0 2 2 5 2 6-1 6 6 0 3 2 5 5 4 0 8-2 2-2 5 0 7-6 6-3 0-5 2-4 5-8 0-2-2-5-2-7 1-6-6 0-3-2-5-5-4 0-8 2-2 2-5-1-7 6-6 3 0 5-2Z"/><path class="mark" d="m16 29 12-14"/><g class="accent"><circle cx="16" cy="16" r="3"/><circle cx="28" cy="28" r="3"/></g></svg><span>Кешбэк <span class="line">до 30%</span><small>За первый заказ — сразу<br> 30% баллами</small></span></button>
-<button data-go="delivery"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="9" width="25" height="23" rx="4"/><path d="M26 15h7q2 0 3 2l6 8v5q0 2-2 2H25Z"/><path class="accent" d="M30 19h3l4 6h-7Z"/><path class="mark" d="M8 17h11M8 22h6"/><g stroke="var(--tile)" stroke-width="2"><circle cx="12" cy="33" r="5.5"/><circle cx="33" cy="33" r="5.5"/></g></svg><span>Бесплатная доставка<small>По России в ПВЗ СДЭК<br> от 5 000 ₽</small></span></button>
-<button data-go="contact"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 21C3 11 11 5 22 5s19 6 19 16-8 16-19 16q-3 0-6-1l-9 5 1-9Q3 28 3 21Z"/><g class="accent"><circle cx="13" cy="21" r="2.6"/><circle cx="22" cy="21" r="2.6"/><circle cx="31" cy="21" r="2.6"/></g></svg><span>Бесплатная консультация<small>Поможем разобраться в пептидах<br> и сделать уверенный выбор</small></span></button>
+<button data-go="quality"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M15 5h14v4h-1v8l11 17q3 6-4 6H9q-7 0-4-6l11-17V9h-1a2 2 0 0 1 0-4Z"/><rect x="13" y="5" width="18" height="4" rx="2"/><path class="cut" d="M20 10h4v8l4 6q-3 2-7 0t-6 1l5-7Z"/><path class="mark" d="m17 32 3 3 7-7"/></svg><span><span>Проверка каждой партии</span><small>Образцы проходят<br> лабораторный анализ</small></span></button>
+<button data-go="bonus"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M18 5q4-5 8 0 2 2 5 2 6-1 6 6 0 3 2 5 5 4 0 8-2 2-2 5 0 7-6 6-3 0-5 2-4 5-8 0-2-2-5-2-7 1-6-6 0-3-2-5-5-4 0-8 2-2 2-5-1-7 6-6 3 0 5-2Z"/><path class="mark" d="m16 29 12-14"/><g class="accent"><circle cx="16" cy="16" r="3"/><circle cx="28" cy="28" r="3"/></g></svg><span><span>Кешбэк до 30%</span><small>За первый заказ — сразу<br> 30% баллами</small></span></button>
+<button data-go="delivery"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="2" y="9" width="25" height="23" rx="4"/><path d="M26 15h7q2 0 3 2l6 8v5q0 2-2 2H25Z"/><path class="accent" d="M30 19h3l4 6h-7Z"/><path class="mark" d="M8 17h11M8 22h6"/><g stroke="var(--tile)" stroke-width="2"><circle cx="12" cy="33" r="5.5"/><circle cx="33" cy="33" r="5.5"/></g></svg><span><span>Бесплатная доставка</span><small>По России в ПВЗ СДЭК<br> от 5 000 ₽</small></span></button>
+<button data-go="contact"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 21C3 11 11 5 22 5s19 6 19 16-8 16-19 16q-3 0-6-1l-9 5 1-9Q3 28 3 21Z"/><g class="accent"><circle cx="13" cy="21" r="2.6"/><circle cx="22" cy="21" r="2.6"/><circle cx="31" cy="21" r="2.6"/></g></svg><span><span>Бесплатная консультация</span><small>Поможем разобраться в пептидах<br> и сделать уверенный выбор</small></span></button>
 </section><section id="collections" class="block">
 <div class="section-top"><h2>Подборки VELUM</h2><button class="all" data-go="catalog">Весь каталог</button></div>
 <div class="tabs"><button aria-pressed="true">Популярное</button><button aria-pressed="false">Со скидкой</button>
@@ -112,11 +114,13 @@
  <details><summary>Можно ли одновременно получить скидку и кешбэк?</summary><p>Условия зависят от промокода. Уточните у специалиста, начисляются ли баллы на сумму после скидки.</p></details>
  </div>
  </div>
- <div class="support">
+ <div class="feature-panel feature-support">
  <div><small>Бесплатная консультация</small>
- <h3>Почему стоит выбрать <em>VELUM?</em></h3>
- <p>До покупки можно запросить результаты проверки партии и уточнить комплектацию. За заказы возвращаем до 30% стоимости баллами.</p>
- <button class="pill" data-go="contact">Задать вопрос специалисту <span aria-hidden="true">↗</span></button></div>
+ <h3>Почему стоит<br>выбрать&nbsp;VELUM?</h3>
+ <p>Перед покупкой уточните комплектацию и запросите результаты проверки партии у специалиста.</p>
+ <button class="feature-action" data-go="contact">Задать вопрос специалисту</button></div>
+ <img src="support.jpg" loading="lazy" alt="">
+ <button class="reward-glass" data-go="bonus"><strong>до 30%</strong>возвращаем баллами<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5H19V18"/></svg></button>
  </div>
  <div class="final-pick"><h3>Ещё определяетесь с выбором?</h3><button class="pill" data-go="quiz">Получить персональную подборку</button></div>
 </section>
@@ -141,7 +145,7 @@
   <div id="contacts">
    <h4>Мы на связи</h4>
    <p>Поможем разобраться в документах, уточним комплектацию и ответим на вопросы о заказе.</p>
-   <button data-go="contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.3-5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg>Связаться с нами</button>
+   <button class="pill" data-go="contact"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.9L3 21l1.3-5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8m-8 4h5"/></svg>Связаться с нами</button>
   </div>
   <details open><summary>Покупателям</summary>
    <button data-go="catalog">Каталог пептидов</button><button data-go="quiz">Персональный подбор</button><button data-go="delivery">Доставка и оплата</button><button data-go="bonus">Кешбэк и баллы</button><button data-go="returns">Условия возврата</button><a href="#faq">Частые вопросы</a><button data-go="orders">Мои заказы</button>

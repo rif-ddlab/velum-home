@@ -10,9 +10,42 @@ const headerCart=$('.bar .cart')
 const floatingCart=headerCart.cloneNode(true)
 floatingCart.hidden=true
 dialog.before(floatingCart)
-new IntersectionObserver(([entry])=>{
- floatingCart.hidden=entry.boundingClientRect.bottom>0
-}).observe($('header'))
+// Keep the same navigation and search field mounted across routes.
+const siteHeader = $('header')
+const bonusStrip = $('.welcome-bonus')
+const searchToggle = $('.search-toggle')
+function toggleSearch(open) {
+  searchToggle.setAttribute('aria-expanded', String(open))
+  if (open) search.querySelector('input').focus({preventScroll:true})
+}
+searchToggle.onclick = () => toggleSearch(searchToggle.getAttribute('aria-expanded') !== 'true')
+siteHeader.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && searchToggle.getAttribute('aria-expanded') === 'true') {
+    toggleSearch(false)
+    searchToggle.focus({preventScroll:true})
+  }
+})
+document.addEventListener('pointerdown', e => {
+  if (!search.contains(e.target) && !searchToggle.contains(e.target)) toggleSearch(false)
+})
+siteHeader.addEventListener('focusout', e => {
+  if (e.relatedTarget && !siteHeader.contains(e.relatedTarget)) toggleSearch(false)
+})
+function syncHeader() {
+  const pinned = scrollY > bonusStrip.offsetHeight + 4
+  if (siteHeader.classList.contains('pinned') !== pinned) {
+    siteHeader.classList.toggle('pinned', pinned)
+    toggleSearch(pinned && search.contains(document.activeElement) && mobile.matches)
+  }
+  floatingCart.hidden = scrollY < 120
+}
+window.addEventListener('scroll', syncHeader, { passive:true })
+window.addEventListener('pageshow', syncHeader)
+window.addEventListener('resize', syncHeader)
+window.addEventListener('hashchange', () => {
+  toggleSearch(false)
+  requestAnimationFrame(syncHeader)
+})
 
 const bag=new Map()
 try {
@@ -83,7 +116,7 @@ function drawCard(card,p){
  if(price){let points=el(cost,'span','points','+'+fmt(Math.round(price*.3))+' баллов');el(points,'small','','за первый заказ')}
  const actions=el(content,'div','tile-actions')
  orderControls(el(actions,'div','buy'),x)
- action(actions,'pill','Подробнее',view)
+ action(actions,'pill soft','Подробнее',view)
 }
 const tabs=[...document.querySelectorAll('.tabs>button')]
 function collection(index){

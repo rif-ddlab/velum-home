@@ -1,0 +1,102 @@
+/* VELUM v17, sections 07–09 and 15. Context determines the palette,
+   states are shared by links and native controls. */
+:root {
+  --action-bg: #2f2f2f;
+  --action-hover: #1c1c1c;
+  --action-down: #111;
+  --action-text: #fff;
+  --action-line: transparent;
+}
+:is(.vp-band, .feature-support, .vc-result, #lot, #contacts) {
+  --action-bg: #8bb7ae;
+  --action-hover: #a6cec3;
+  --action-down: #7bab9f;
+  --action-text: #1c1c1c;
+}
+:is(.pill, .vp-btn).soft, .vp-btn[type=reset] {
+  --action-bg: white;
+  --action-hover: #f0f0f0;
+  --action-down: #e6e6e6;
+  --action-text: #1c1c1c;
+  --action-line: #676767;
+}
+.velum-home #top :is(.pill, .vp-btn, .shop-inquiry, .feature-action) {
+  background: var(--action-bg);
+  color: var(--action-text);
+  border: 0;
+  box-shadow: inset 0 0 0 1px var(--action-line);
+  border-radius: 999px;
+  min-height: 48px;
+  font-family: M, sans-serif;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 12px 20px;
+  gap: 8px;
+  text-align: center;
+  transition: background-color 150ms, color 150ms;
+}
+@media (hover:hover) {
+  .velum-home #top :is(.pill, .vp-btn, .shop-inquiry, .feature-action):hover {
+    background-color: var(--action-hover);
+    color: var(--action-text);
+  }
+}
+.velum-home #top :is(.pill, .vp-btn, .shop-inquiry, .feature-action):active {
+  background-color: var(--action-down);
+}
+.velum-home #top :is(.pill, .vp-btn, .shop-inquiry, .feature-action):disabled {
+  background: #e6e6e6;
+  color: #656565;
+  box-shadow: none;
+  opacity: 1;
+  cursor: default;
+}
+.feature-support .feature-action::after { filter: brightness(.11); }
+.velum-home #homepage #rail .pill { padding-inline: 5px; }
+.velum-home #homepage #rail .counter { min-height: 48px; }
+.velum-home #pages .vr-actions .vp-btn { padding-inline: 12px; }
+.velum-home #pages .feature-docs .feature-action { min-height: 52px; }
+.velum-home #pages .shop-card :is(.pill,.shop-inquiry) { padding-inline: 8px; }
+.velum-home #top header.pinned .bar .contact { min-height: 42px; padding-block: 8px; }
+.velum-home #top header .bar .contact:hover { color: white; }
+@media (max-width: 1079px) {
+  .velum-home #top header .bar .contact { padding-inline: 14px; }
+}
+@media (max-width: 739px) {
+  .velum-home #top header .bar .contact { min-height: 40px; padding: 8px 12px; }
+  .velum-home #footer #lot .pill { padding: 0; gap: 0; width: 48px; }
+  .velum-home #homepage .lower .pill,
+  .velum-home #pages .vr-actions .vp-btn,
+  .velum-home #homepage .feature-action,
+  .velum-home #pages .feature-panel .feature-action { padding-inline: 10px; }
+  .velum-home #pages .feature-docs .feature-action { min-height: 48px; }
+  .velum-home #pages .shop-card :is(.pill,.shop-inquiry) { padding-inline: 3px; gap: 4px; }
+}
+
+/* A selected pack has a two-pixel inset contour without a layout shift. */
+.packs #body .row[aria-pressed],
+:is(.shop-choices,.detail-choice) button[aria-pressed] {
+  border: 1px solid #767676;
+  color: #1c1c1c;
+  background: white;
+  font-weight: 400;
+  transition: background-color 150ms, color 150ms;
+}
+.packs #body .row[aria-pressed] { border-radius: 12px; padding-inline: 12px; margin-top: 8px; min-height: 48px; }
+.packs #body .row[aria-pressed=true],
+:is(.shop-choices,.detail-choice) button[aria-pressed=true],
+#rail .vial-tags .dose {
+  border: 1px solid #31695d;
+  box-shadow: inset 0 0 0 1px #31695d;
+  color: #1c1c1c;
+  background: #dceee8;
+  font-weight: 700;
+}
+html:not(.pointer-focus) :is(.pill,.vp-btn,.feature-action,.shop-inquiry,.packs .row,.shop-choices button,.detail-choice button):focus-visible {
+  outline: 2px solid #31695d;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+@media (prefers-reduced-motion: reduce) {
+  button, button::before, button::after, .vp-btn, .shop-inquiry, .hero-link::after { transition: none !important; }
+}

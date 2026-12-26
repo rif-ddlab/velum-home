@@ -53,7 +53,8 @@ function showStage(index) {
  })
 }
 
-// The three stages share one native scroll range in both directions.
+// Stacked cards use taps only, independent of viewport and card height changes.
+const scrollStages = matchMedia('(min-width:740px) and (prefers-reduced-motion:no-preference)')
 let pinOffset = 0, stageDistance = 0
 function syncStage() {
  if (!stageDistance) return
@@ -78,8 +79,22 @@ stages.forEach((button, index) => {
   showStage(index)
  })
 })
-new ResizeObserver(sizeStage).observe(stageTrack)
-window.addEventListener('resize', sizeStage)
-window.addEventListener('scroll', syncStage, {passive:true})
-window.addEventListener('pageshow', sizeStage)
-sizeStage()
+const stageObserver = new ResizeObserver(sizeStage)
+function bindStages() {
+ if (scrollStages.matches) {
+  stageObserver.observe(stageTrack)
+  window.addEventListener('resize', sizeStage)
+  window.addEventListener('scroll', syncStage, {passive:true})
+  window.addEventListener('pageshow', sizeStage)
+  sizeStage()
+ } else {
+  stageObserver.disconnect()
+  window.removeEventListener('resize', sizeStage)
+  window.removeEventListener('scroll', syncStage)
+  window.removeEventListener('pageshow', sizeStage)
+  stageDistance = 0
+  production.style.removeProperty('--pin')
+ }
+}
+scrollStages.addEventListener('change', bindStages)
+bindStages()
